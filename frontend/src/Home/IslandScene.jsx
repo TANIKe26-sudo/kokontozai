@@ -1,20 +1,25 @@
 import { useState } from 'react';
 import ImageButton from './ImageButton.jsx';
 import BottleButton from '../components/BottleButton.jsx';
+import { BOTTLE_MESSAGE_TEXT } from '../components/BottleMessageModal.jsx';
 import { SAMPLE_BOTTLES } from '../data/bottles.js';
+import '../styles/sceneButtons.css';
 import './IslandScene.css';
 
 const BOTTLES = [
-  { ...SAMPLE_BOTTLES.pink, label: 'Pink message bottle' },
-  { ...SAMPLE_BOTTLES.white, label: 'White message bottle' },
-  { ...SAMPLE_BOTTLES.yellow, label: 'Yellow message bottle' },
-  { ...SAMPLE_BOTTLES.blue, label: 'Blue message bottle' },
+  { ...SAMPLE_BOTTLES.pink, label: 'Pink message bottle', top: 71.9, left: 24.8 },
+  { ...SAMPLE_BOTTLES.white, label: 'White message bottle', top: 81.6, left: 37.1 },
+  { ...SAMPLE_BOTTLES.yellow, label: 'Yellow message bottle', top: 80.4, left: 62.7 },
+  { ...SAMPLE_BOTTLES.blue, label: 'Blue message bottle', top: 74.4, left: 73.5 },
 ];
 
 export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspaceClick, onBottleClick }) {
+  const [selectedBottle, setSelectedBottle] = useState(null);
   const [bottleRotations] = useState(() =>
     Array.from({ length: BOTTLES.length }, () => Math.random() * 360),
   );
+  const selectedBottleLayout = BOTTLES.find(({ color }) => color === selectedBottle?.color);
+  const messagePreview = `${BOTTLE_MESSAGE_TEXT.slice(0, 30).trim()}…`;
 
   return (
     <div className="island-scene">
@@ -47,9 +52,24 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
             ribbonColor={bottle.ribbonColor}
             label={bottle.label}
             rotation={bottleRotations[index]}
-            onActivate={() => onBottleClick(bottle)}
+            ariaPressed={selectedBottle?.color === bottle.color}
+            onActivate={() => setSelectedBottle((current) => (
+              current?.color === bottle.color ? null : bottle
+            ))}
           />
         ))}
+        {selectedBottleLayout && (
+          <div
+            className="island-bottle-bubble"
+            role="status"
+            style={{
+              left: `${selectedBottleLayout.left}%`,
+              top: `${selectedBottleLayout.top - 8}%`,
+            }}
+          >
+            {messagePreview}
+          </div>
+        )}
         <svg className="selection-marker marker-deco-box" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M5 5 H59 L32 59 Z" />
         </svg>
@@ -60,6 +80,18 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
           <path d="M5 5 H59 L32 59 Z" />
         </svg>
       </div>
+      {selectedBottle && (
+        <button
+          className="scene-action-button"
+          type="button"
+          onClick={() => {
+            onBottleClick(selectedBottle);
+            setSelectedBottle(null);
+          }}
+        >
+          このボトルを拾う
+        </button>
+      )}
     </div>
   );
 }
