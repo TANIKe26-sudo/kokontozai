@@ -211,21 +211,6 @@ button.workspace-ribbon-card:focus-visible {
   outline-offset: 3px;
 }
 
-.workspace-release-status {
-  position: absolute;
-  z-index: 13;
-  bottom: calc(clamp(20px, 5.2vh, 108px) + clamp(58px, 8vh, 164px) + 8px);
-  left: 50%;
-  margin: 0;
-  padding: 4px 10px;
-  transform: translateX(-50%);
-  border-radius: 8px;
-  background: rgb(255 255 255 / 86%);
-  color: #554a38;
-  font-size: clamp(12px, 1.2vw, 20px);
-  white-space: nowrap;
-  text-align: center;
-}
 
 .workspace-visually-hidden {
   position: absolute;

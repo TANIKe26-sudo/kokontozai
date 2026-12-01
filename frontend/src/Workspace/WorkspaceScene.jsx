@@ -18,19 +18,17 @@ const RIBBONS = [
   { id: 'blue', label: '青いリボン' },
 ];
 
-export default function WorkspaceScene({ onBack }) {
+export default function WorkspaceScene({ onBack, onRelease }) {
   const [message, setMessage] = useState('');
   const [step, setStep] = useState('write');
   const [genre, setGenre] = useState('');
   const [selectedRibbon, setSelectedRibbon] = useState(null);
-  const [released, setReleased] = useState(false);
 
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key !== 'Escape') return;
       if (step === 'customize') {
         setStep('write');
-        setReleased(false);
         return;
       }
       onBack();
@@ -47,7 +45,7 @@ export default function WorkspaceScene({ onBack }) {
   }
 
   function handleRelease() {
-    setReleased(true);
+    onRelease();
   }
 
   return (
@@ -141,11 +139,6 @@ export default function WorkspaceScene({ onBack }) {
         )}
       </div>
 
-      {released && (
-        <p className="workspace-release-status" role="status">
-          ボトルを海に流しました
-        </p>
-      )}
       {step === 'write' ? (
         <button className="scene-action-button" type="submit" form="workspace-message-form">
           決定
@@ -164,7 +157,6 @@ export default function WorkspaceScene({ onBack }) {
             return;
           }
           setStep('write');
-          setReleased(false);
         }}
         aria-label={step === 'write' ? 'ホームに戻る' : 'メッセージ入力に戻る'}
       >

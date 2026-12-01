@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './Home.css';
 import GenrePicker from './GenrePicker.jsx';
 import IslandScene from './IslandScene.jsx';
@@ -17,6 +17,13 @@ export default function Home() {
   const [openBottle, setOpenBottle] = useState(null);
   const [pendingBottle, setPendingBottle] = useState(null);
   const [decorationGetOpen, setDecorationGetOpen] = useState(false);
+  const [releaseNotice, setReleaseNotice] = useState(false);
+
+  useEffect(() => {
+    if (!releaseNotice) return undefined;
+    const timeoutId = window.setTimeout(() => setReleaseNotice(false), 2000);
+    return () => window.clearTimeout(timeoutId);
+  }, [releaseNotice]);
 
   function handleIslandBottleClick(bottle) {
     setPendingBottle(bottle);
@@ -36,7 +43,15 @@ export default function Home() {
   }
 
   if (workspaceOpen) {
-    return <WorkspaceScene onBack={() => setWorkspaceOpen(false)} />;
+    return (
+      <WorkspaceScene
+        onBack={() => setWorkspaceOpen(false)}
+        onRelease={() => {
+          setWorkspaceOpen(false);
+          setReleaseNotice(true);
+        }}
+      />
+    );
   }
 
   return (
@@ -56,6 +71,11 @@ export default function Home() {
         ?
       </button>
       <GenrePicker />
+      {releaseNotice && (
+        <p className="release-notice" role="status">
+          ボトルを海に流しました
+        </p>
+      )}
       {tutorialOpen && <TutorialModal onClose={() => setTutorialOpen(false)} />}
       {decorationOpen && (
         <DecorationInventoryModal onClose={() => setDecorationOpen(false)} />
