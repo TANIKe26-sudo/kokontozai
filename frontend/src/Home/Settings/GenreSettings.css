@@ -1,0 +1,92 @@
+.settings-genres {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-genre-option {
+  display: grid;
+  min-height: 60px;
+  flex: 0 0 auto;
+  grid-template-columns: 32px max-content 18px;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 1px solid #e0e5ed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #414c5b;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+
+.settings-genre-option:hover {
+  border-color: #bdc7e8;
+}
+
+.settings-genre-bottle {
+  display: grid;
+  width: 32px;
+  height: 44px;
+  place-items: center;
+}
+
+.settings-genre-bottle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.settings-genre-option input {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-content: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #929bab;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #ffffff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.settings-genre-option input:checked {
+  border-color: #596dca;
+  background: #596dca;
+}
+
+.settings-genre-option input::before {
+  width: 9px;
+  height: 5px;
+  transform: translateY(-1px) rotate(-55deg);
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  opacity: 0;
+  content: '';
+}
+
+.settings-genre-option input:checked::before {
+  opacity: 1;
+}
+
+.settings-genre-option:has(input:focus-visible) {
+  outline: 3px solid rgb(112 132 255 / 40%);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-genre-option {
+    transition: none;
+  }
+}

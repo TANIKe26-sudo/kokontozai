@@ -7,16 +7,12 @@
   background: #8dd9f9;
 }
 
-.help-button {
-  position: absolute;
-  z-index: 20;
-  top: 20px;
-  left: 20px;
+.home-icon-button {
   display: grid;
   width: clamp(36px, 2.94vw, 59px);
   aspect-ratio: 1;
   place-items: center;
-  padding: 0 0 3px;
+  padding: 0;
   border: 3px solid #8798ff;
   border-radius: 50%;
   background: #ffffff;
@@ -29,14 +25,22 @@
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
-.help-button:hover {
+.home-icon-button:hover {
   transform: scale(1.04);
   box-shadow: 0 5px 16px rgb(39 61 101 / 16%);
 }
 
-.help-button:focus-visible {
+.home-icon-button:focus-visible {
   outline: 3px solid rgb(112 132 255 / 40%);
   outline-offset: 4px;
+}
+
+.help-button {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  left: 20px;
+  padding-bottom: 3px;
 }
 
 .release-notice {

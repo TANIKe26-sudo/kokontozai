@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Home.css';
-import GenrePicker from './GenrePicker.jsx';
+import SettingsButton from './Settings/SettingsButton.jsx';
 import IslandScene from './IslandScene.jsx';
 import PierScene from '../Pier/PierScene.jsx';
 import WorkspaceScene from '../Workspace/WorkspaceScene.jsx';
@@ -18,6 +18,7 @@ export default function Home() {
   const [pendingBottle, setPendingBottle] = useState(null);
   const [decorationGetOpen, setDecorationGetOpen] = useState(false);
   const [releaseNotice, setReleaseNotice] = useState(false);
+  const [bottleReturnHours, setBottleReturnHours] = useState(24);
 
   useEffect(() => {
     if (!releaseNotice) return undefined;
@@ -63,14 +64,17 @@ export default function Home() {
         onBottleClick={handleIslandBottleClick}
       />
       <button
-        className="help-button"
+        className="home-icon-button help-button"
         type="button"
         aria-label="Open tutorial"
         onClick={() => setTutorialOpen(true)}
       >
         ?
       </button>
-      <GenrePicker />
+      <SettingsButton
+        returnHours={bottleReturnHours}
+        onReturnHoursChange={setBottleReturnHours}
+      />
       {releaseNotice && (
         <p className="release-notice" role="status">
           ボトルを海に流しました
