@@ -1,0 +1,16 @@
+.home-settings {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  right: 20px;
+  color: #555a61;
+}
+
+.settings-button svg {
+  display: block;
+  width: 58%;
+  height: 58%;
+  fill: currentColor;
+  pointer-events: none;
+}
+

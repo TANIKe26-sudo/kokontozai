@@ -1,0 +1,132 @@
+.settings-return-time-control {
+  width: min(100%, 480px);
+}
+
+.settings-return-time-value {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #596dca;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-return-time-value input {
+  width: 48px;
+  height: 34px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #c6cde2;
+  border-radius: 6px;
+  outline: none;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: text;
+}
+
+.settings-return-time-value input:hover {
+  border-color: #9eaddd;
+}
+
+.settings-return-time-value input:focus {
+  border-color: #8798ff;
+}
+
+.settings-return-time-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: text;
+}
+
+.settings-return-time-part span {
+  color: #7a8492;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.settings-return-time-slider {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.settings-return-time-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #7a8ce9 0%,
+    #7a8ce9 var(--return-time-progress),
+    #e4e7ef var(--return-time-progress),
+    #e4e7ef 100%
+  );
+}
+
+.settings-return-time-slider::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border: 1px solid #929bab;
+  border-radius: 50%;
+  background: #ffffff;
+  appearance: none;
+}
+
+.settings-return-time-slider::-moz-range-track {
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4e7ef;
+}
+
+.settings-return-time-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #7a8ce9;
+}
+
+.settings-return-time-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #929bab;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.settings-return-time-slider:focus-visible {
+  outline: none;
+}
+
+.settings-return-time-slider:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgb(112 132 255 / 40%);
+  outline-offset: 3px;
+}
+
+.settings-return-time-slider:focus-visible::-moz-range-thumb {
+  outline: 3px solid rgb(112 132 255 / 40%);
+  outline-offset: 3px;
+}
+
+.settings-return-time-bounds {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: #7a8492;
+  font-size: 13px;
+}
+

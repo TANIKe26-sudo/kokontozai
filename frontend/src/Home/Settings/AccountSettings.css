@@ -1,0 +1,95 @@
+.settings-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.settings-account-confirmation h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.settings-account-confirmation p {
+  margin: 6px 0 0;
+  color: #7a8492;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.settings-account-button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #bec8eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #596dca;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.settings-account-button:hover {
+  border-color: #8798ff;
+}
+
+.settings-account-button.is-danger {
+  border-color: #e6bcc3;
+  color: #b64d5b;
+}
+
+.settings-account-button.is-danger:hover {
+  border-color: #b64d5b;
+}
+
+.settings-account-button.is-secondary {
+  border-color: #d5dbe6;
+  color: #525d70;
+}
+
+.settings-account-button.is-secondary:hover {
+  border-color: #929bab;
+}
+
+.settings-account-button:focus-visible {
+  outline: 3px solid rgb(112 132 255 / 40%);
+  outline-offset: 3px;
+}
+
+.settings-account-confirmation {
+  width: min(100%, 560px);
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.settings-account-confirmation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.settings-account-result {
+  display: grid;
+  width: min(100%, 560px);
+  margin-top: 24px;
+  justify-items: start;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #e0e5ed;
+  border-radius: 12px;
+}
+
+.settings-account-result p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
