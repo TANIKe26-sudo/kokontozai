@@ -38,3 +38,44 @@
   outline: 3px solid rgb(112 132 255 / 40%);
   outline-offset: 4px;
 }
+
+.release-notice {
+  position: absolute;
+  z-index: 21;
+  bottom: clamp(24px, 5vh, 64px);
+  left: 50%;
+  margin: 0;
+  padding: 10px 18px;
+  transform: translateX(-50%);
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 5px 18px rgb(39 61 101 / 18%);
+  color: #554a38;
+  font-size: clamp(14px, 1.2vw, 20px);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: release-notice-fade 2s ease both;
+}
+
+@keyframes release-notice-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
