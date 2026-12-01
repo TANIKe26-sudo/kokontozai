@@ -1,0 +1,122 @@
+.login-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: #8dd9f9;
+}
+
+.login-logo {
+  position: absolute;
+  z-index: 2;
+  top: 5.5%;
+  left: 50%;
+  display: block;
+  width: min(41vw, 820px);
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+}
+
+.login-island {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.login-island-artboard {
+  position: absolute;
+  top: 25.8%;
+  left: 50%;
+  width: min(44vw, 66vh);
+  aspect-ratio: 4 / 3;
+  transform: translateX(-50%);
+}
+
+.login-island-layer,
+.login-island-bridge,
+.login-island-object {
+  position: absolute;
+  display: block;
+  height: auto;
+  user-select: none;
+}
+
+.login-island-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login-island-bridge {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.login-island-object {
+  top: 46%;
+  width: 12.7%;
+}
+
+.login-deco-box {
+  left: 44.455%;
+}
+
+.login-workspace {
+  left: 57.622%;
+}
+
+.google-login-button {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  display: block;
+  width: min(27vw, 560px);
+  padding: 0;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.google-login-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.google-login-button:hover {
+  filter: brightness(0.97);
+  transform: translateX(-50%) scale(1.015);
+}
+
+.google-login-button:active {
+  transform: translateX(-50%) scale(0.99);
+}
+
+.google-login-button:focus-visible {
+  outline: 3px solid #2969c7;
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .login-logo {
+    top: 8%;
+    width: min(82vw, 430px);
+  }
+
+  .login-island-artboard {
+    top: 27%;
+    width: min(73vw, 50vh);
+  }
+
+  .google-login-button {
+    top: 73%;
+    width: min(54vw, 350px);
+  }
+}
