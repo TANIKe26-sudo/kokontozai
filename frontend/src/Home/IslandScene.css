@@ -107,6 +107,40 @@
   left: 73.5%;
 }
 
+.island-bottle-bubble {
+  position: absolute;
+  z-index: 11;
+  display: grid;
+  width: clamp(160px, 16vw, 280px);
+  min-height: clamp(100px, 12vh, 150px);
+  place-items: center;
+  padding: 12px 18px;
+  transform: translate(-50%, -100%);
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgb(39 61 101 / 14%);
+  color: #111111;
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.island-bottle-bubble::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-top: 18px solid #ffffff;
+  border-right: 12px solid transparent;
+  border-left: 12px solid transparent;
+  content: '';
+}
+
 .selection-marker {
   position: absolute;
   z-index: 4;

@@ -4,6 +4,8 @@ import BottleSvg from './svg/bottles/BottleSvg.jsx';
 import { MESSAGE_REACTIONS } from '../data/reactions.js';
 import './BottleMessageModal.css';
 
+export const BOTTLE_MESSAGE_TEXT = "最初から、pngで画像を使うんじゃなく、画像をsvgにしとくべきだったテストねぇ。";
+
 const BOTTLE_NAMES = {
   white: '白い',
   blue: '青い',
@@ -55,7 +57,7 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
         )}
         <div className="letter-copy">
           <p className="letter-message">
-            最初から、pngで画像を使うんじゃなく、画像をsvgにしとくべきだったテストねぇ。
+            {BOTTLE_MESSAGE_TEXT}
           </p>
         </div>
       </article>
