@@ -1,0 +1,48 @@
+.sea-waves-svg {
+  display: block;
+  overflow: hidden;
+}
+
+.sea-waves-svg__group {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sea-wave-drift var(--wave-duration, 7s) ease-in-out var(--wave-delay, 0s) infinite alternate;
+}
+
+.sea-waves-svg__crest {
+  fill: #70bfd0;
+  opacity: 0.62;
+}
+
+.sea-waves-svg__group--soft .sea-waves-svg__crest {
+  fill: #b9e9e8;
+  opacity: 0.68;
+}
+
+.sea-waves-svg__group--light .sea-waves-svg__crest {
+  fill: #e0f8f4;
+  opacity: 0.76;
+}
+
+.sea-waves-svg__group--deep .sea-waves-svg__crest {
+  fill: #569cb5;
+  opacity: 0.46;
+}
+
+@keyframes sea-wave-drift {
+  from {
+    transform: var(--wave-from);
+    opacity: 0.82;
+  }
+
+  to {
+    transform: var(--wave-to);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-waves-svg__group {
+    animation: none;
+  }
+}

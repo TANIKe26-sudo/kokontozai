@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import './Home.css';
+import SeaWavesSvg from '../components/svg/waves/SeaWavesSvg.jsx';
+import CloudsSvg from '../components/svg/clouds/CloudsSvg.jsx';
 import SettingsButton from './Settings/SettingsButton.jsx';
 import IslandScene from './IslandScene.jsx';
 import PierScene from '../Pier/PierScene.jsx';
@@ -57,6 +59,8 @@ export default function Home() {
 
   return (
     <main className="home-screen" aria-label="Island home screen">
+      <SeaWavesSvg className="home-sea-background" />
+      <CloudsSvg className="home-sky-clouds" />
       <IslandScene
         onBridgeClick={() => setPierOpen(true)}
         onDecoBoxClick={() => setDecorationOpen(true)}

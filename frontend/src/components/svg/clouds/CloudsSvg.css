@@ -1,0 +1,8 @@
+.clouds-svg {
+  display: block;
+  overflow: hidden;
+}
+
+.clouds-svg__cloud {
+  fill: #ffffff;
+}

@@ -4,7 +4,21 @@
   height: 100vh;
   min-height: 480px;
   overflow: hidden;
-  background: #8dd9f9;
+  background: linear-gradient(
+    180deg,
+    #b2ebf8 0 42%,
+    #83d6e5 42% 100%
+  );
+}
+
+.home-sea-background,
+.home-sky-clouds {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .home-icon-button {
