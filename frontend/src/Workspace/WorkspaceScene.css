@@ -29,10 +29,11 @@
 
 .workspace-paper-layer {
   position: absolute;
-  top: 2%;
-  left: 5%;
-  width: 90%;
-  height: 90%;
+  top: 46.7%;
+  left: 50%;
+  width: 61.5vw;
+  height: 68.9vh;
+  transform: translate(-50%, -50%);
 }
 
 .workspace-paper {
@@ -40,12 +41,13 @@
 }
 
 .workspace-feather {
-  top: 2%;
+  top: 46.7%;
   right: auto;
   bottom: auto;
-  left: 5%;
-  width: 90%;
-  height: 90%;
+  left: 62%;
+  width: auto;
+  height: 68.9vh;
+  transform: translate(-50%, -50%);
   z-index: 2;
 }
 
@@ -53,8 +55,8 @@
   position: absolute;
   z-index: 3;
   top: 22%;
-  left: 20%;
-  width: 55%;
+  left: 14%;
+  width: 77%;
   height: 45%;
 }
 
@@ -67,9 +69,10 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #554a38;
+  color: #3d3025;
   font: inherit;
-  font-size: clamp(12px, 1.3vw, 25px);
+  font-size: clamp(12.3px, 1.72vw, 36px);
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -227,6 +230,26 @@ button.workspace-ribbon-card:focus-visible {
     width: 100vw;
     height: 100vh;
     aspect-ratio: auto;
+  }
+
+  .workspace-message-input {
+    font-size: clamp(14.8px, 3.12vw, 33px);
+  }
+
+  .workspace-form {
+    left: 11%;
+    width: 71%;
+  }
+}
+
+@media (max-width: 520px) {
+  .workspace-message-input {
+    font-size: clamp(14.8px, 4.35vw, 22px);
+  }
+
+  .workspace-form {
+    left: 7%;
+    width: 62%;
   }
 }
 

@@ -24,52 +24,54 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
       aria-modal="true"
       aria-label="釣ったボトルの手紙"
     >
+      <div className="caught-bottle-content">
+        <aside className="reaction-rail" aria-label="リアクションを選ぶ">
+          <div className="reaction-list">
+            {MESSAGE_REACTIONS.map(({ id, label }) => (
+              <button
+                key={id}
+                className={`reaction-button${selectedReactionId === id ? ' is-selected' : ''}`}
+                type="button"
+                aria-label={label}
+                aria-pressed={selectedReactionId === id}
+                onClick={() => setSelectedReactionId((selected) => (selected === id ? null : id))}
+              >
+                <ReactionIcon reactionId={id} />
+              </button>
+            ))}
+          </div>
+        </aside>
 
-      <aside className="reaction-rail" aria-label="リアクションを選ぶ">
-        <div className="reaction-list">
-          {MESSAGE_REACTIONS.map(({ id, label }) => (
-            <button
-              key={id}
-              className={`reaction-button${selectedReactionId === id ? ' is-selected' : ''}`}
-              type="button"
-              aria-label={label}
-              aria-pressed={selectedReactionId === id}
-              onClick={() => setSelectedReactionId((selected) => (selected === id ? null : id))}
-            >
-              <ReactionIcon reactionId={id} />
-            </button>
-          ))}
-        </div>
-      </aside>
-
-      <article className="letter-paper" aria-label="ボトルの中の手紙">
-        <img
-          className="letter-paper-image"
-          src="/images/paper.png"
-          alt=""
-        />
-        {selectedReaction && (
-          <ReactionIcon
-            className="letter-reaction-sticker"
-            reactionId={selectedReaction.id}
-            title={selectedReaction.label}
+        <article className="letter-paper" aria-label="ボトルの中の手紙">
+          <img
+            className="letter-paper-image"
+            src="/images/paper.png"
+            alt=""
           />
-        )}
-        <div className="letter-copy">
-          <p className="letter-message">
-            {BOTTLE_MESSAGE_TEXT}
-          </p>
-        </div>
-      </article>
+          {selectedReaction && (
+            <ReactionIcon
+              key={selectedReaction.id}
+              className="letter-reaction-sticker"
+              reactionId={selectedReaction.id}
+              title={selectedReaction.label}
+            />
+          )}
+          <div className="letter-copy">
+            <p className="letter-message">
+              {BOTTLE_MESSAGE_TEXT}
+            </p>
+          </div>
+        </article>
 
-      <BottleSvg
-        className={`caught-empty-bottle caught-empty-bottle-${color}`}
-        color={color}
-        ribbonColor={ribbonColor}
-        title={`${BOTTLE_NAMES[color]}開いた空のボトル`}
-      />
+        <BottleSvg
+          className={`caught-empty-bottle caught-empty-bottle-${color}`}
+          color={color}
+          ribbonColor={ribbonColor}
+          title={`${BOTTLE_NAMES[color]}開いた空のボトル`}
+        />
+      </div>
 
-      <button className="release-bottle-button" type="button" onClick={onClose}>
+      <button className="release-bottle-button primary-action-button primary-action-button--large" type="button" onClick={onClose}>
         海に流す
       </button>
     </section>

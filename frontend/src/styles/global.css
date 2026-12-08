@@ -3,6 +3,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   background: #8dd9f9;
+  --primary-action-bottom: clamp(20px, 5.2vh, 108px);
 }
 
 * {
@@ -21,4 +22,45 @@ body,
 body {
   min-height: 100vh;
   overflow: hidden;
+}
+
+.primary-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #5ba4ec;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #555555;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: translate 140ms ease, filter 140ms ease;
+}
+
+.primary-action-button--large {
+  min-height: clamp(54px, 6.8vh, 78px);
+  padding: 0 clamp(24px, 1.8vw, 44px);
+  border-width: clamp(2px, 0.17vw, 3px);
+  font-size: clamp(20px, 1.9vw, 34px);
+}
+
+.primary-action-button:hover:not(:disabled) {
+  translate: 0 -2px;
+}
+
+.primary-action-button:active:not(:disabled) {
+  translate: 0 0;
+  filter: brightness(0.96);
+}
+
+.primary-action-button:focus-visible {
+  outline: 3px solid rgb(112 132 255 / 40%);
+  outline-offset: 4px;
+}
+
+.primary-action-button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
