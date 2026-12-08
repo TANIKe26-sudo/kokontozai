@@ -77,7 +77,7 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
       </div>
       {selectedBottle && (
         <button
-          className="scene-action-button"
+          className="scene-action-button primary-action-button primary-action-button--large"
           type="button"
           onClick={() => {
             onBottleClick(selectedBottle);

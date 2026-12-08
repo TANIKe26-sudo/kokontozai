@@ -93,7 +93,7 @@ export default function PierScene({ onBack }) {
       )}
       {!caughtBottle && !decorationGetOpen && (
         <button
-          className="scene-action-button"
+          className="scene-action-button primary-action-button primary-action-button--large"
           type="button"
           onClick={catchBottle}
         >

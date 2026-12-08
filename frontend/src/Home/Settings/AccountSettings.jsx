@@ -67,7 +67,7 @@ export default function AccountSettings({ onClose }) {
           <p role="status">{completedAction.result}</p>
           <button
             ref={resultButtonRef}
-            className="settings-account-button"
+            className="settings-account-button primary-action-button"
             type="button"
             onClick={onClose}
           >
@@ -81,7 +81,7 @@ export default function AccountSettings({ onClose }) {
               <button
                 key={action.id}
                 ref={(element) => { actionButtonRefs.current[action.id] = element; }}
-                className={`settings-account-button${action.isDestructive ? ' is-danger' : ''}`}
+                className={`settings-account-button primary-action-button${action.isDestructive ? ' is-danger' : ''}`}
                 type="button"
                 onClick={() => setPendingAction(action)}
               >
@@ -101,14 +101,14 @@ export default function AccountSettings({ onClose }) {
               <div className="settings-account-confirmation-buttons">
                 <button
                   ref={cancelButtonRef}
-                  className="settings-account-button is-secondary"
+                  className="settings-account-button primary-action-button is-secondary"
                   type="button"
                   onClick={cancelAction}
                 >
                   キャンセル
                 </button>
                 <button
-                  className={`settings-account-button${pendingAction.isDestructive ? ' is-danger' : ''}`}
+                  className={`settings-account-button primary-action-button${pendingAction.isDestructive ? ' is-danger' : ''}`}
                   type="button"
                   onClick={confirmAction}
                 >

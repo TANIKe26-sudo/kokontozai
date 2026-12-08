@@ -140,11 +140,11 @@ export default function WorkspaceScene({ onBack, onRelease }) {
       </div>
 
       {step === 'write' ? (
-        <button className="scene-action-button" type="submit" form="workspace-message-form">
+        <button className="scene-action-button primary-action-button primary-action-button--large" type="submit" form="workspace-message-form">
           決定
         </button>
       ) : (
-        <button className="scene-action-button" type="button" onClick={handleRelease}>
+        <button className="scene-action-button primary-action-button primary-action-button--large" type="button" onClick={handleRelease}>
           海に流す
         </button>
       )}

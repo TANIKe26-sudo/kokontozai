@@ -92,18 +92,7 @@
   min-width: 100px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid #ccd4dc;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #35404a;
-  font: inherit;
   font-size: 16px;
-  cursor: pointer;
-}
-
-.tutorial-nav-button:hover:not(:disabled) {
-  background: #f2f7ff;
-  border-color: #91a2ff;
 }
 
 .tutorial-nav-button:disabled {
@@ -117,14 +106,6 @@
 
 .tutorial-next {
   justify-self: end;
-  border-color: #778cff;
-  background: #778cff;
-  color: #ffffff;
-}
-
-.tutorial-next:hover:not(:disabled) {
-  background: #6379ef;
-  color: #ffffff;
 }
 
 .tutorial-page-count {

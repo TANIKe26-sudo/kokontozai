@@ -1,9 +1,13 @@
 import './Login.css';
+import SeaWavesSvg from '../components/svg/waves/SeaWavesSvg.jsx';
+import CloudsSvg from '../components/svg/clouds/CloudsSvg.jsx';
 import googleLoginButton from '../components/svg/bottoms/Theme=Light, Show text=Yes, Shape=Square, Platform=Android+Web.svg';
 
 export default function Login({ onLogin }) {
   return (
     <main className="login-screen">
+      <SeaWavesSvg className="login-sea-background" />
+      <CloudsSvg className="login-sky-clouds" />
       <img
         className="login-logo"
         src="/images/moyattou_logo.png"

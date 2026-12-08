@@ -33,19 +33,8 @@
 .scene-action-button {
   position: absolute;
   z-index: 12;
-  bottom: clamp(20px, 5.2vh, 108px);
+  bottom: var(--primary-action-bottom);
   left: 50%;
-  min-height: clamp(58px, 8vh, 164px);
-  padding: 0 clamp(18px, 1.7vw, 48px);
   transform: translateX(-50%);
-  border: clamp(4px, 0.25vw, 7px) solid #5ba4ec;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #555555;
-  font: inherit;
-  font-size: clamp(18px, 2.2vw, 58px);
-  font-weight: 700;
-  line-height: 1.1;
   white-space: nowrap;
-  cursor: pointer;
 }

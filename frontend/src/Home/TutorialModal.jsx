@@ -36,7 +36,7 @@ export default function TutorialModal({ onClose }) {
 
         <footer className="tutorial-navigation">
           <button
-            className="tutorial-nav-button tutorial-previous"
+            className="tutorial-nav-button tutorial-previous primary-action-button"
             type="button"
             onClick={() => setPage((current) => Math.max(0, current - 1))}
             disabled={page === 0}
@@ -44,7 +44,7 @@ export default function TutorialModal({ onClose }) {
             前へ
           </button>
           <span className="tutorial-page-count">{page + 1} / {PAGE_COUNT}</span>
-          <button className="tutorial-nav-button tutorial-next" type="button" onClick={goNext}>
+          <button className="tutorial-nav-button tutorial-next primary-action-button" type="button" onClick={goNext}>
             {page === PAGE_COUNT - 1 ? '完了' : '次へ'}
           </button>
         </footer>

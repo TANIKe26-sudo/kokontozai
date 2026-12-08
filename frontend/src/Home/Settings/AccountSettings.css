@@ -22,19 +22,8 @@
 .settings-account-button {
   min-height: 40px;
   padding: 8px 16px;
-  border: 1px solid #bec8eb;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #596dca;
-  font: inherit;
   font-size: 14px;
-  font-weight: 500;
   line-height: 1.5;
-  cursor: pointer;
-}
-
-.settings-account-button:hover {
-  border-color: #8798ff;
 }
 
 .settings-account-button.is-danger {
@@ -56,7 +45,6 @@
 }
 
 .settings-account-button:focus-visible {
-  outline: 3px solid rgb(112 132 255 / 40%);
   outline-offset: 3px;
 }
 
