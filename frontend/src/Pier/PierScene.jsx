@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import BottleButton from '../components/BottleButton.jsx';
+import SeaWavesSvg from '../components/svg/waves/SeaWavesSvg.jsx';
 import BottleMessageModal from '../components/BottleMessageModal.jsx';
 import DecorationGetModal from '../components/DecorationGetModal.jsx';
 import { SAMPLE_BOTTLES } from '../data/bottles.js';
@@ -53,6 +54,7 @@ export default function PierScene({ onBack }) {
 
   return (
     <main className="pier-scene" aria-label="桟橋">
+      <SeaWavesSvg className="pier-sea-background" layout="full" />
       <div className="pier-artboard">
         <img className="pier-art pier-bridge" src="/images/bridge.png" alt="" />
         <img className="pier-art pier-fishing-rod" src="/images/fishingRod.png" alt="" />
@@ -71,7 +73,7 @@ export default function PierScene({ onBack }) {
         ))}
         {selectedBottleLayout && (
           <div
-            className={`pier-bottle-bubble${showBubbleBelowBottle ? ' pier-bottle-bubble-below' : ''}`}
+            className={`pier-bottle-bubble pier-bottle-bubble-${selectedBottle}${showBubbleBelowBottle ? ' pier-bottle-bubble-below' : ''}`}
             role="status"
             style={{
               left: `${selectedBottleLayout.left}%`,

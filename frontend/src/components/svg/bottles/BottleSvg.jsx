@@ -11,7 +11,6 @@ import {
   BOTTLE_OUTLINE_PATH,
   BOTTLE_OUTER_PATH,
   BOTTLE_INNER_PATH,
-  BOTTLE_MESSAGE_HIT_PATHS,
 } from './bottleGeometry.js';
 
 const BOTTLE_COLORS = {
@@ -42,7 +41,6 @@ export default function BottleSvg({
   ribbonColor = null,
   withMessage = false,
   outlined = false,
-  withHitArea = false,
   title,
   ...props
 }) {
@@ -99,26 +97,17 @@ export default function BottleSvg({
           />
         </g>
       )}
-      <path d={BOTTLE_GLASS_PATH} fill={`url(#${id}-glass)`} fillRule="evenodd" />
+      <path data-bottle-hit="" d={BOTTLE_GLASS_PATH} fill={`url(#${id}-glass)`} fillRule="evenodd" />
       {withMessage && (
         <g>
-          <path d={BOTTLE_PAPER_PATH} fill="#d4b486" fillRule="evenodd" />
-          <path d={BOTTLE_TIE_PATH} fill="#876b42" fillRule="evenodd" />
+          <path data-bottle-hit="" d={BOTTLE_PAPER_PATH} fill="#d4b486" fillRule="evenodd" />
+          <path data-bottle-hit="" d={BOTTLE_TIE_PATH} fill="#876b42" fillRule="evenodd" />
         </g>
       )}
-      <path data-bottle-solid="" d={BOTTLE_RIM_PATH} fill={palette.rim} fillRule="evenodd" />
-      <path data-bottle-solid="" d={BOTTLE_HIGHLIGHT_PATH} fill="#fefefe" fillRule="evenodd" />
-      <path data-bottle-solid="" d={BOTTLE_CORK_PATH} fill="#ecb474" fillRule="evenodd" />
+      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_RIM_PATH} fill={palette.rim} fillRule="evenodd" />
+      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_HIGHLIGHT_PATH} fill="#fefefe" fillRule="evenodd" />
+      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_CORK_PATH} fill="#ecb474" fillRule="evenodd" />
       {ribbonColor && <RibbonArtwork color={ribbonColor} placement="bottle" />}
-      {withHitArea && (
-        <path
-          data-bottle-hit=""
-          d={BOTTLE_MESSAGE_HIT_PATHS[color] ?? BOTTLE_MESSAGE_HIT_PATHS.white}
-          fill="none"
-          fillRule="evenodd"
-          pointerEvents="none"
-        />
-      )}
     </svg>
   );
 }

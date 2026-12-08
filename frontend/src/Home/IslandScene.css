@@ -102,6 +102,7 @@
 
 .island-bottle [data-bottle-hit] {
   pointer-events: all;
+  cursor: pointer;
 }
 
 .bottle-pink {
