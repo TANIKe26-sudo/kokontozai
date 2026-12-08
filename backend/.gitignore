@@ -22,6 +22,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+/dist/
 
 # Generated Laravel cache (keep directory placeholders)
 /bootstrap/cache/*

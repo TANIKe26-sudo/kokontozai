@@ -54,10 +54,9 @@ kokontozai/
 
 - Git
 - [Node.js 22 LTS](https://nodejs.org/en/download/)（22.12 以上。npm も一緒にインストールされます）
-- [PHP](https://www.php.net/downloads.php)（ローカルは8.4、配備先は8.2。Laravel 12を使用）
-- Composer（バックエンドの依存パッケージ管理）
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/)（バックエンドのPHP 8.2・Composer・MySQL 8.0.46をコンテナ内で実行）
 
-PHP はインストール後、`php` コマンドをターミナルから実行できるよう PATH を設定してください。
+バックエンド用のPHP・Composer・MySQLをWindowsへ個別にインストールする必要はありません。Docker DesktopをLinuxコンテナモードで起動してください。
 
 インストール確認:
 
@@ -65,7 +64,8 @@ PHP はインストール後、`php` コマンドをターミナルから実行�
 git --version
 node --version
 npm --version
-php --version
+docker version
+docker compose version
 ```
 
 ## 初回セットアップ
@@ -90,11 +90,11 @@ cd frontend
 npm run dev
 ```
 
-ターミナル2（PHP）:
+ターミナル2（Dockerバックエンド）:
 
 ```sh
 cd backend
-php artisan serve --host=localhost --port=8000
+docker compose up -d --build --wait --wait-timeout 300
 ```
 
 ブラウザで `http://localhost:5173` を開きます。
@@ -102,4 +102,4 @@ php artisan serve --host=localhost --port=8000
 (PHP API は `http://localhost:8000/api/health` で確認できます。バックエンドの初回準備と起動設定は、[テスト用サーバー起動手順書](backend/サーバー起動手順書・作業手順書など/テスト用サーバー起動手順書.md) を参照してください。)
 
 
-サーバーを止めるときは、それぞれのターミナルで `Ctrl+C` を押してください。
+フロントは `Ctrl+C`、バックエンドはbackendで `docker compose stop` を実行して停止します。SFTP用の通常ファイル一式の生成方法も、上記の起動手順書に記載しています。
