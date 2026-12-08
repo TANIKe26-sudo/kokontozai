@@ -55,11 +55,23 @@
   user-select: none;
 }
 
+.island-object img {
+  transition: scale 100ms ease-out;
+}
+
+.island-object.is-pressing img {
+  scale: 0.94;
+}
+
 .island-bridge {
   z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.island-bridge img {
+  transform-origin: 81.3% 61%;
 }
 
 .island-bridge:focus-visible {
@@ -85,6 +97,11 @@
   width: 17.6%;
   aspect-ratio: 4 / 3;
   transform: translate(-50%, -50%) rotate(var(--rotation, 0deg));
+  pointer-events: none;
+}
+
+.island-bottle [data-bottle-hit] {
+  pointer-events: all;
 }
 
 .bottle-pink {
@@ -141,34 +158,75 @@
   content: '';
 }
 
-.selection-marker {
+.island-object-label {
   position: absolute;
   z-index: 4;
-  width: 3.7%;
-  aspect-ratio: 1;
-  overflow: visible;
-  pointer-events: none;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  display: block;
+  width: max-content;
+  padding: 4px 8px;
   transform: translateX(-50%);
+  border: 1px solid #dce3ef;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #555a61;
+  font-size: clamp(10px, 0.8vw, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: island-label-float 3.3s ease-in-out infinite;
+  will-change: translate;
 }
 
-.selection-marker path {
-  fill: #ff545a;
-  stroke: #ffffff;
-  stroke-width: 5;
-  stroke-linejoin: miter;
+.island-object-label::after {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  border-right: 1px solid #dce3ef;
+  border-bottom: 1px solid #dce3ef;
+  background: #ffffff;
+  content: '';
 }
 
-.marker-deco-box {
-  top: 44.2%;
-  left: 51%;
+.island-deco-box .island-object-label {
+  bottom: calc(75% + 6px);
 }
 
-.marker-workspace {
-  top: 41%;
-  left: 64.3%;
-}
-
-.marker-bridge {
-  top: 51.2%;
+.island-bridge .island-object-label {
+  top: 54%;
+  bottom: auto;
   left: 81.3%;
+  transform: translate(-50%, -100%);
+}
+
+@keyframes island-label-float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-object img {
+    transition: none;
+  }
+
+  .island-object.is-pressing img {
+    scale: 1;
+  }
+
+  .island-object-label {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .island-workspace .island-object-label {
+    bottom: calc(100% + 18px);
+  }
 }

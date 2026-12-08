@@ -1,10 +1,13 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const ALPHA_HIT_THRESHOLD = 64;
+const RELEASE_DURATION_MS = 120;
 
 export default function ImageButton({
   src,
   label,
+  showLabel = false,
+  hitSlop = 0,
   className = '',
   rotation = 0,
   onActivate,
@@ -12,6 +15,11 @@ export default function ImageButton({
   style = {},
 }) {
   const alphaMap = useRef(null);
+  const labelRef = useRef(null);
+  const activationTimer = useRef(null);
+  const [isPressing, setIsPressing] = useState(false);
+
+  useEffect(() => () => window.clearTimeout(activationTimer.current), []);
 
   function buildAlphaMap(event) {
     const image = event.currentTarget;
@@ -35,6 +43,9 @@ export default function ImageButton({
 
   function isOpaque(event, allowKeyboard = false) {
     if (allowKeyboard && event.detail === 0) return true;
+    const labelBounds = labelRef.current?.getBoundingClientRect();
+    if (labelBounds && event.clientX >= labelBounds.left && event.clientX <= labelBounds.right
+      && event.clientY >= labelBounds.top && event.clientY <= labelBounds.bottom) return true;
 
     const map = alphaMap.current;
     if (!map) return false;
@@ -51,14 +62,28 @@ export default function ImageButton({
     const x = Math.floor((localX / button.offsetWidth) * map.width);
     const y = Math.floor((localY / button.offsetHeight) * map.height);
 
-    if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
-    return map.alpha[y * map.width + x] >= ALPHA_HIT_THRESHOLD;
+    function isOpaquePixel(pixelX, pixelY) {
+      return pixelX >= 0 && pixelY >= 0 && pixelX < map.width && pixelY < map.height
+        && map.alpha[pixelY * map.width + pixelX] >= ALPHA_HIT_THRESHOLD;
+    }
+
+    if (isOpaquePixel(x, y)) return true;
+    if (hitSlop <= 0) return false;
+
+    const radiusX = Math.ceil((hitSlop / button.offsetWidth) * map.width);
+    const radiusY = Math.ceil((hitSlop / button.offsetHeight) * map.height);
+    return isOpaquePixel(x - radiusX, y) || isOpaquePixel(x + radiusX, y)
+      || isOpaquePixel(x, y - radiusY) || isOpaquePixel(x, y + radiusY);
   }
 
-  function blockTransparentPointer(event) {
-    if (isOpaque(event)) return;
-    event.preventDefault();
-    event.stopPropagation();
+  function handlePointerDown(event) {
+    if (!isOpaque(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsPressing(true);
   }
 
   function updatePointerCursor(event) {
@@ -71,22 +96,47 @@ export default function ImageButton({
       event.stopPropagation();
       return;
     }
-    onActivate?.(event);
+    setIsPressing(false);
+    if (activationTimer.current !== null) return;
+    if (event.detail === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onActivate?.(event);
+      return;
+    }
+
+    activationTimer.current = window.setTimeout(() => {
+      activationTimer.current = null;
+      onActivate?.(event);
+    }, RELEASE_DURATION_MS);
   }
 
   return (
     <button
-      className={`island-object ${className}`}
+      className={`island-object ${className}${isPressing ? ' is-pressing' : ''}`}
       type="button"
       aria-label={label}
       aria-pressed={ariaPressed}
-      onPointerDown={blockTransparentPointer}
+      onPointerDown={handlePointerDown}
+      onPointerUp={() => setIsPressing(false)}
+      onPointerCancel={() => setIsPressing(false)}
+      onLostPointerCapture={() => setIsPressing(false)}
       onPointerMove={updatePointerCursor}
-      onPointerLeave={(event) => { event.currentTarget.style.cursor = ''; }}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.cursor = '';
+      }}
+      onKeyDown={(event) => {
+        if (!event.repeat && (event.key === ' ' || event.key === 'Enter')) setIsPressing(true);
+      }}
+      onKeyUp={() => setIsPressing(false)}
+      onBlur={() => setIsPressing(false)}
       onClick={handleClick}
       style={{ ...style, ...(rotation ? { '--rotation': `${rotation}deg` } : {}) }}
     >
       <img src={src} alt="" draggable="false" onLoad={buildAlphaMap} />
+      {showLabel && (
+        <span ref={labelRef} className="island-object-label" aria-hidden="true">
+          {label}
+        </span>
+      )}
     </button>
   );
 }
