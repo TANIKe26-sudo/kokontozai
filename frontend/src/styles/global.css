@@ -4,6 +4,7 @@
   text-rendering: optimizeLegibility;
   background: #8dd9f9;
   --primary-action-bottom: clamp(20px, 5.2vh, 108px);
+  --bottle-read-backdrop: rgb(24 36 44 / 42%);
 }
 
 * {

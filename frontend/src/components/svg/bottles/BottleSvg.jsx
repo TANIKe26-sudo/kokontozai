@@ -41,6 +41,8 @@ export default function BottleSvg({
   ribbonColor = null,
   withMessage = false,
   outlined = false,
+  corkOpen = false,
+  upright = false,
   title,
   ...props
 }) {
@@ -83,31 +85,33 @@ export default function BottleSvg({
         )}
       </defs>
 
-      {outlined && !ribbonColor && <path d={BOTTLE_OUTLINE_PATH} fill="#ffffff" fillRule="evenodd" pointerEvents="none" />}
-      {outlined && ribbonColor && (
-        <g mask={`url(#${id}-inside-outline)`} pointerEvents="none">
-          <path d={BOTTLE_OUTER_PATH} fill="#ffffff" />
-          <path
-            d={RIBBON_PATHS.silhouette}
-            transform={BOTTLE_RIBBON_TRANSFORM}
-            fill="#ffffff"
-            stroke="#ffffff"
-            strokeWidth="48"
-            strokeLinejoin="round"
-          />
-        </g>
-      )}
-      <path data-bottle-hit="" d={BOTTLE_GLASS_PATH} fill={`url(#${id}-glass)`} fillRule="evenodd" />
-      {withMessage && (
-        <g>
-          <path data-bottle-hit="" d={BOTTLE_PAPER_PATH} fill="#d4b486" fillRule="evenodd" />
-          <path data-bottle-hit="" d={BOTTLE_TIE_PATH} fill="#876b42" fillRule="evenodd" />
-        </g>
-      )}
-      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_RIM_PATH} fill={palette.rim} fillRule="evenodd" />
-      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_HIGHLIGHT_PATH} fill="#fefefe" fillRule="evenodd" />
-      <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_CORK_PATH} fill="#ecb474" fillRule="evenodd" />
-      {ribbonColor && <RibbonArtwork color={ribbonColor} placement="bottle" />}
+      <g transform={upright ? 'rotate(-22 1050 770)' : undefined}>
+        {outlined && !ribbonColor && <path d={BOTTLE_OUTLINE_PATH} fill="#ffffff" fillRule="evenodd" pointerEvents="none" />}
+        {outlined && ribbonColor && (
+          <g mask={`url(#${id}-inside-outline)`} pointerEvents="none">
+            <path d={BOTTLE_OUTER_PATH} fill="#ffffff" />
+            <path
+              d={RIBBON_PATHS.silhouette}
+              transform={BOTTLE_RIBBON_TRANSFORM}
+              fill="#ffffff"
+              stroke="#ffffff"
+              strokeWidth="48"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
+        <path data-bottle-hit="" d={BOTTLE_GLASS_PATH} fill={`url(#${id}-glass)`} fillRule="evenodd" />
+        {withMessage && (
+          <g data-bottle-part="message">
+            <path data-bottle-hit="" d={BOTTLE_PAPER_PATH} fill="#d4b486" fillRule="evenodd" />
+            <path data-bottle-hit="" d={BOTTLE_TIE_PATH} fill="#876b42" fillRule="evenodd" />
+          </g>
+        )}
+        <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_RIM_PATH} fill={palette.rim} fillRule="evenodd" />
+        <path data-bottle-hit="" data-bottle-solid="" d={BOTTLE_HIGHLIGHT_PATH} fill="#fefefe" fillRule="evenodd" />
+        {!corkOpen && <path data-bottle-part="cork" data-bottle-hit="" data-bottle-solid="" d={BOTTLE_CORK_PATH} fill="#ecb474" fillRule="evenodd" />}
+        {ribbonColor && <RibbonArtwork color={ribbonColor} placement="bottle" />}
+      </g>
     </svg>
   );
 }

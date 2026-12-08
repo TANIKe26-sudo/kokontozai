@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactionIcon from './svg/reactions/ReactionIcon.jsx';
 import BottleSvg from './svg/bottles/BottleSvg.jsx';
 import { MESSAGE_REACTIONS } from '../data/reactions.js';
@@ -15,11 +15,19 @@ const BOTTLE_NAMES = {
 
 export default function BottleMessageModal({ color, ribbonColor = null, onClose }) {
   const [selectedReactionId, setSelectedReactionId] = useState(null);
+  const [isClosing, setIsClosing] = useState(false);
   const selectedReaction = MESSAGE_REACTIONS.find(({ id }) => id === selectedReactionId);
+
+  useEffect(() => {
+    if (!isClosing) return undefined;
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+    const timeoutId = window.setTimeout(onClose, duration);
+    return () => window.clearTimeout(timeoutId);
+  }, [isClosing, onClose]);
 
   return (
     <section
-      className="caught-bottle-overlay"
+      className={`caught-bottle-overlay${isClosing ? ' is-closing' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="釣ったボトルの手紙"
@@ -67,11 +75,17 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
           className={`caught-empty-bottle caught-empty-bottle-${color}`}
           color={color}
           ribbonColor={ribbonColor}
+          corkOpen
           title={`${BOTTLE_NAMES[color]}開いた空のボトル`}
         />
       </div>
 
-      <button className="release-bottle-button primary-action-button primary-action-button--large" type="button" onClick={onClose}>
+      <button
+        className="release-bottle-button primary-action-button primary-action-button--large"
+        type="button"
+        disabled={isClosing}
+        onClick={() => setIsClosing(true)}
+      >
         海に流す
       </button>
     </section>
