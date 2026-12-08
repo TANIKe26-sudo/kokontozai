@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import RibbonArtwork from '../ribbons/RibbonArtwork.jsx';
+import { BOTTLE_RIBBON_TRANSFORM, RIBBON_PATHS } from '../ribbons/ribbonGeometry.js';
 import {
   BOTTLE_GLASS_PATH,
   BOTTLE_RIM_PATH,
@@ -8,6 +9,8 @@ import {
   BOTTLE_PAPER_PATH,
   BOTTLE_TIE_PATH,
   BOTTLE_OUTLINE_PATH,
+  BOTTLE_OUTER_PATH,
+  BOTTLE_INNER_PATH,
   BOTTLE_MESSAGE_HIT_PATHS,
 } from './bottleGeometry.js';
 
@@ -73,9 +76,29 @@ export default function BottleSvg({
           <stop offset="0" stopColor={palette.glass} stopOpacity={gradient.start} />
           <stop offset="1" stopColor={palette.glass} stopOpacity={gradient.end} />
         </linearGradient>
+        {outlined && ribbonColor && (
+          <mask id={`${id}-inside-outline`} maskUnits="userSpaceOnUse" x="0" y="0" width="2048" height="1536">
+            <rect width="2048" height="1536" fill="#ffffff" />
+            <path d={BOTTLE_INNER_PATH} fill="#000000" />
+            <path d={RIBBON_PATHS.silhouette} transform={BOTTLE_RIBBON_TRANSFORM} fill="#000000" />
+          </mask>
+        )}
       </defs>
 
-      {outlined && <path d={BOTTLE_OUTLINE_PATH} fill="#ffffff" fillRule="evenodd" />}
+      {outlined && !ribbonColor && <path d={BOTTLE_OUTLINE_PATH} fill="#ffffff" fillRule="evenodd" pointerEvents="none" />}
+      {outlined && ribbonColor && (
+        <g mask={`url(#${id}-inside-outline)`} pointerEvents="none">
+          <path d={BOTTLE_OUTER_PATH} fill="#ffffff" />
+          <path
+            d={RIBBON_PATHS.silhouette}
+            transform={BOTTLE_RIBBON_TRANSFORM}
+            fill="#ffffff"
+            stroke="#ffffff"
+            strokeWidth="48"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
       <path d={BOTTLE_GLASS_PATH} fill={`url(#${id}-glass)`} fillRule="evenodd" />
       {withMessage && (
         <g>

@@ -28,20 +28,24 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
         <ImageButton
           className="island-bridge"
           src="/images/islandBridge.png"
-          label="Bridge"
+          label="桟橋"
+          showLabel
           onActivate={onBridgeClick}
         />
         <img className="island-layer island-tree" src="/images/islandTree.png" alt="" />
         <ImageButton
           className="island-deco-box"
           src="/images/decoBox.png"
-          label="デコレーションボックス"
+          label="ボックス"
+          showLabel
           onActivate={onDecoBoxClick}
         />
         <ImageButton
           className="island-workspace"
           src="/images/workspace.png"
-          label="Workspace"
+          label="作業台"
+          showLabel
+          hitSlop={6}
           onActivate={onWorkspaceClick}
         />
         {BOTTLES.map((bottle, index) => (
@@ -70,15 +74,6 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
             {messagePreview}
           </div>
         )}
-        <svg className="selection-marker marker-deco-box" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M5 5 H59 L32 59 Z" />
-        </svg>
-        <svg className="selection-marker marker-workspace" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M5 5 H59 L32 59 Z" />
-        </svg>
-        <svg className="selection-marker marker-bridge" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M5 5 H59 L32 59 Z" />
-        </svg>
       </div>
       {selectedBottle && (
         <button
