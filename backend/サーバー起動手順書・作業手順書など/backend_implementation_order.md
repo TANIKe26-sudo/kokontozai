@@ -1,5 +1,7 @@
 # バックエンド実装順序と作業分割の考え方
 
+共通基盤は [共通基盤作成手順書](./共通基盤作成手順書.md) のG01〜G09を先行して完成させる。共通工程の範囲・順序・完了判定は同手順書を優先する。本資料の業務機能や配備の工程は、その後の参考とし、G01〜G09の実施条件に含めない。
+
 対象の実装仕様書は [backend_implementation_spec.md](./backend_implementation_spec.md)、業務ルールの原典は [bottle_app_api_db_design.md](./bottle_app_api_db_design.md)。パスは `もやっ島/backend` を起点に記す。
 
 ## 1. 完了済みの基盤
@@ -9,7 +11,7 @@
 | 完了項目 | 現在の内容 |
 | --- | --- |
 | Laravel実行基盤 | Laravel 12、PHP 8.2向けComposer設定とcomposer.lock、Socialite、vendor、artisan |
-| ローカル環境 | .env.example、ローカル.env、APP_KEY、PHP 8.4で実行 |
+| ローカル環境 | .env.example、ローカル.env、APP_KEY、Docker内のPHP 8.2.36で実行 |
 | セッションと通信の土台 | CORS設定、Googleサービス設定、SameSite=None・Secure Cookie、ローカルhealthルート |
 | 起動・確認 | php artisan serve、/api/health、/up。起動手順書に初回セットアップを記載 |
 | 基盤テスト | health GET/POST、暗号化往復、credential付きCORS preflightの4件が成功 |
@@ -80,8 +82,8 @@ SQL更新後は空のテストDBを再作成して同じファイルで確認す
 | Item一覧 | User、Item、user_items | defaultと本人所持品の和集合を種別別に返す |
 | Bottle開封 | User、HomeState、Item、token service | slot照合、抽選、候補なし、所持登録、token遷移 |
 | Reaction | User、Bottle、ItemPolicy、token service | decorated/null、重複、削除済み投稿を処理 |
-| Home sync | User、HomeState、Bottle、token service | 30分到着境界、空枠、候補不足、localStorage由来のカテゴリー、user_idによる本人投稿除外、returnable |
-| Pier取得 | User、Bottle、token service | 最大4件、`return_time > 現在時刻`かつ本人投稿除外、反応済みかどうかは条件にしない、トークン再利用 |
+| Home sync | User、HomeState、Bottle、token service | 30分到着境界、空枠、候補不足、localStorage由来のカテゴリー、user_idによる本人投稿除外、本人のデコなし反応による除外、returnable |
+| Pier取得 | User、Bottle、token service | 最大4件、`return_time > 現在時刻`かつ本人投稿除外、本人のデコなし反応がある投稿を除外、トークン再利用 |
 | Collection | User、BottlePolicy、token service | 所有者・期限、削除、FK連動 |
 
 開封や投稿などのService試験に必要なDB状態はテスト側で直接準備する。従って、別機能のServiceが完成するまで待つ必要はない。フロー結合のみ、全Serviceの完了後に行う。
@@ -115,7 +117,7 @@ SQL更新後は空のテストDBを再作成して同じファイルで確認す
 
 - 基盤4テストを維持し、各機能のFeatureテストを追加して `php artisan test` を通す
 - composer.lockを共有し、各開発者は `composer install` を実行
-- ローカルではPHP 8.4、依存解決はPHP 8.2 target
+- ローカルはDocker内のPHP 8.2.36、依存解決はPHP 8.2 target
 - ルートを追加したら `php artisan route:list` で重複・prefix・middlewareを確認
 - デモサーバーはコマンドラインを使わず、schema.sqlをphpMyAdmin、ファイルをSFTPで配備する
 - 別ドメインのCookie送信はCORS設定だけではブラウザ制限を越えないため、実デモブラウザでGoogleログインから確認する
