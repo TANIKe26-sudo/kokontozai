@@ -54,7 +54,8 @@ kokontozai/
 
 - Git
 - [Node.js 22 LTS](https://nodejs.org/en/download/)（22.12 以上。npm も一緒にインストールされます）
-- [PHP 8.4 以上](https://www.php.net/downloads.php)（CLI を使えること）
+- [PHP](https://www.php.net/downloads.php)（ローカルは8.4、配備先は8.2。Laravel 12を使用）
+- Composer（バックエンドの依存パッケージ管理）
 
 PHP はインストール後、`php` コマンドをターミナルから実行できるよう PATH を設定してください。
 
@@ -93,12 +94,12 @@ npm run dev
 
 ```sh
 cd backend
-php -S 127.0.0.1:8000 -t public public/router.php
+php artisan serve --host=localhost --port=8000
 ```
 
 ブラウザで `http://localhost:5173` を開きます。
 
-(PHP API は `http://127.0.0.1:8000/api/health` で確認でき、フロントエンドからは Vite の proxy を通して `http://localhost:5173/api/health` で呼び出せます。どちらも `{"status":"ok"}` が返れば起動できています。)
+(PHP API は `http://localhost:8000/api/health` で確認できます。バックエンドの初回準備と起動設定は、[テスト用サーバー起動手順書](backend/サーバー起動手順書・作業手順書など/テスト用サーバー起動手順書.md) を参照してください。)
 
 
 サーバーを止めるときは、それぞれのターミナルで `Ctrl+C` を押してください。

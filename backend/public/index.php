@@ -1,22 +1,20 @@
 <?php
-declare(strict_types=1);
 
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
-$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 
-header('Content-Type: application/json; charset=utf-8');
+define('LARAVEL_START', microtime(true));
 
-if ($path === '/api/health' && $method === 'GET') {
-    echo json_encode(['status' => 'ok'], JSON_UNESCAPED_UNICODE);
-    exit;
+// Determine if the application is in maintenance mode...
+if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
+    require $maintenance;
 }
 
-if ($path === '/api/health') {
-    http_response_code(405);
-    header('Allow: GET');
-    echo json_encode(['error' => 'Method Not Allowed'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+// Register the Composer autoloader...
+require __DIR__.'/../vendor/autoload.php';
 
-http_response_code(404);
-echo json_encode(['error' => 'Not Found'], JSON_UNESCAPED_UNICODE);
+// Bootstrap Laravel and handle the request...
+/** @var Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+$app->handleRequest(Request::capture());
