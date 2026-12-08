@@ -9,6 +9,7 @@ import WorkspaceScene from '../Workspace/WorkspaceScene.jsx';
 import TutorialModal from './TutorialModal.jsx';
 import DecorationInventoryModal from './DecorationInventoryModal.jsx';
 import BottleMessageModal from '../components/BottleMessageModal.jsx';
+import BottleOpening from '../components/BottleOpening.jsx';
 import DecorationGetModal from '../components/DecorationGetModal.jsx';
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [openBottle, setOpenBottle] = useState(null);
   const [pendingBottle, setPendingBottle] = useState(null);
+  const [bottleOpening, setBottleOpening] = useState(false);
   const [decorationGetOpen, setDecorationGetOpen] = useState(false);
   const [releaseNotice, setReleaseNotice] = useState(false);
   const [bottleReturnHours, setBottleReturnHours] = useState(24);
@@ -30,7 +32,7 @@ export default function Home() {
 
   function handleIslandBottleClick(bottle) {
     setPendingBottle(bottle);
-    setDecorationGetOpen(true);
+    setBottleOpening(true);
   }
 
   function handleDecorationGetClose() {
@@ -92,7 +94,20 @@ export default function Home() {
         <BottleMessageModal
           color={openBottle.color}
           ribbonColor={openBottle.ribbonColor}
-          onClose={() => setOpenBottle(null)}
+          onClose={() => {
+            setOpenBottle(null);
+            setReleaseNotice(true);
+          }}
+        />
+      )}
+      {bottleOpening && pendingBottle && (
+        <BottleOpening
+          color={pendingBottle.color}
+          ribbonColor={pendingBottle.ribbonColor}
+          onComplete={() => {
+            setBottleOpening(false);
+            setDecorationGetOpen(true);
+          }}
         />
       )}
       {decorationGetOpen && (

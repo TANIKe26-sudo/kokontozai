@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import ImageButton from './ImageButton.jsx';
 import BottleButton from '../components/BottleButton.jsx';
+import useDismissBottleSelection from '../hooks/useDismissBottleSelection.js';
+import { getBottleBubbleTop } from '../utils/bottleBubblePosition.js';
 import { BOTTLE_MESSAGE_TEXT } from '../components/BottleMessageModal.jsx';
 import { SAMPLE_BOTTLES } from '../data/bottles.js';
 import '../styles/sceneButtons.css';
 import './IslandScene.css';
+
+const ISLAND_BOTTLE_WIDTH_PERCENT = 17.6;
 
 const BOTTLES = [
   { ...SAMPLE_BOTTLES.pink, label: 'Pink message bottle', top: 71.9, left: 24.8 },
@@ -15,10 +19,21 @@ const BOTTLES = [
 
 export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspaceClick, onBottleClick }) {
   const [selectedBottle, setSelectedBottle] = useState(null);
+  useDismissBottleSelection(selectedBottle, setSelectedBottle);
   const [bottleRotations] = useState(() =>
     Array.from({ length: BOTTLES.length }, () => Math.random() * 360),
   );
-  const selectedBottleLayout = BOTTLES.find(({ color }) => color === selectedBottle?.color);
+  const selectedBottleIndex = BOTTLES.findIndex(({ color }) => color === selectedBottle?.color);
+  const selectedBottleLayout = BOTTLES[selectedBottleIndex];
+  const selectedBottleBubbleTop = selectedBottleLayout
+    ? getBottleBubbleTop({
+      centerTop: selectedBottleLayout.top,
+      rotationDegrees: bottleRotations[selectedBottleIndex],
+      widthPercent: ISLAND_BOTTLE_WIDTH_PERCENT,
+      arrowHeight: '15px',
+      overlapPx: 8,
+    })
+    : undefined;
   const messagePreview = `${BOTTLE_MESSAGE_TEXT.slice(0, 30).trim()}…`;
 
   return (
@@ -56,6 +71,7 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
             ribbonColor={bottle.ribbonColor}
             label={bottle.label}
             rotation={bottleRotations[index]}
+            style={{ width: `${ISLAND_BOTTLE_WIDTH_PERCENT}%` }}
             ariaPressed={selectedBottle?.color === bottle.color}
             onActivate={() => setSelectedBottle((current) => (
               current?.color === bottle.color ? null : bottle
@@ -68,7 +84,7 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
             role="status"
             style={{
               left: `${selectedBottleLayout.left}%`,
-              top: `${selectedBottleLayout.top - 8}%`,
+              top: selectedBottleBubbleTop,
             }}
           >
             {messagePreview}
@@ -77,6 +93,7 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
       </div>
       {selectedBottle && (
         <button
+          data-bottle-action=""
           className="scene-action-button primary-action-button primary-action-button--large"
           type="button"
           onClick={() => {

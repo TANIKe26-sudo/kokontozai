@@ -60,7 +60,7 @@
 .release-notice {
   position: absolute;
   z-index: 21;
-  bottom: clamp(24px, 5vh, 64px);
+  top: clamp(20px, 4vh, 48px);
   left: 50%;
   margin: 0;
   padding: 10px 18px;
@@ -79,7 +79,7 @@
 @keyframes release-notice-fade {
   0% {
     opacity: 0;
-    transform: translate(-50%, 8px);
+    transform: translate(-50%, -8px);
   }
 
   12% {
@@ -94,6 +94,6 @@
 
   100% {
     opacity: 0;
-    transform: translate(-50%, -4px);
+    transform: translate(-50%, -12px);
   }
 }

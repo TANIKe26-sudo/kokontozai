@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import BottleButton from '../components/BottleButton.jsx';
+import useDismissBottleSelection from '../hooks/useDismissBottleSelection.js';
 import SeaWavesSvg from '../components/svg/waves/SeaWavesSvg.jsx';
 import BottleMessageModal from '../components/BottleMessageModal.jsx';
+import BottleOpening from '../components/BottleOpening.jsx';
 import DecorationGetModal from '../components/DecorationGetModal.jsx';
 import { SAMPLE_BOTTLES } from '../data/bottles.js';
+import { getBottleBubbleTop } from '../utils/bottleBubblePosition.js';
 import '../styles/sceneButtons.css';
 import './PierScene.css';
 
@@ -19,15 +22,44 @@ export default function PierScene({ onBack }) {
     Object.fromEntries(BOTTLES.map(({ color }) => [color, Math.random() * 360])),
   );
   const [selectedBottle, setSelectedBottle] = useState(null);
+  useDismissBottleSelection(selectedBottle, setSelectedBottle);
   const [caughtBottle, setCaughtBottle] = useState(null);
   const [pendingBottle, setPendingBottle] = useState(null);
+  const [bottleOpening, setBottleOpening] = useState(false);
   const [decorationGetOpen, setDecorationGetOpen] = useState(false);
+  const [releaseNotice, setReleaseNotice] = useState(false);
   const selectedBottleLayout = BOTTLES.find(({ color }) => color === selectedBottle);
+  const selectedBottleRotation = selectedBottleLayout ? bottleRotations[selectedBottleLayout.color] : 0;
+  const artboardAspectRatio = typeof window === 'undefined'
+    ? 4 / 3
+    : Math.min(4 / 3, window.innerWidth / window.innerHeight);
   const showBubbleBelowBottle = selectedBottleLayout?.top <= 25;
+  const selectedBottleBubbleTop = selectedBottleLayout
+    ? getBottleBubbleTop({
+      centerTop: selectedBottleLayout.top,
+      rotationDegrees: selectedBottleRotation,
+      widthPercent: selectedBottleLayout.size,
+      side: showBubbleBelowBottle ? 'below' : 'above',
+      arrowHeight: 'clamp(14px, 1.8vh, 36px)',
+      overlapPx: 12,
+      artboardAspectRatio,
+    })
+    : undefined;
+
+  useEffect(() => {
+    if (!releaseNotice) return undefined;
+    const timeoutId = window.setTimeout(() => setReleaseNotice(false), 2000);
+    return () => window.clearTimeout(timeoutId);
+  }, [releaseNotice]);
 
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key !== 'Escape') return;
+      if (bottleOpening) {
+        setBottleOpening(false);
+        setDecorationGetOpen(true);
+        return;
+      }
       if (decorationGetOpen) {
         setDecorationGetOpen(false);
         setCaughtBottle(pendingBottle);
@@ -43,13 +75,14 @@ export default function PierScene({ onBack }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [caughtBottle, decorationGetOpen, onBack, pendingBottle]);
+  }, [bottleOpening, caughtBottle, decorationGetOpen, onBack, pendingBottle]);
 
   function catchBottle() {
     const bottle = BOTTLES.find(({ color }) => color === selectedBottle)
       || BOTTLES[Math.floor(Math.random() * BOTTLES.length)];
     setPendingBottle(bottle);
-    setDecorationGetOpen(true);
+    setSelectedBottle(null);
+    setBottleOpening(true);
   }
 
   return (
@@ -73,27 +106,31 @@ export default function PierScene({ onBack }) {
         ))}
         {selectedBottleLayout && (
           <div
-            className={`pier-bottle-bubble pier-bottle-bubble-${selectedBottle}${showBubbleBelowBottle ? ' pier-bottle-bubble-below' : ''}`}
+            className={`pier-bottle-bubble${showBubbleBelowBottle ? ' pier-bottle-bubble-below' : ''}`}
             role="status"
             style={{
               left: `${selectedBottleLayout.left}%`,
-              top: showBubbleBelowBottle
-                ? `${selectedBottleLayout.top + selectedBottleLayout.size * 0.55}%`
-                : `${Math.max(17, selectedBottleLayout.top - selectedBottleLayout.size * 0.36)}%`,
+              top: selectedBottleBubbleTop,
             }}
           >
             テスト
           </div>
         )}
       </div>
-      {!caughtBottle && (
+      {!caughtBottle && !bottleOpening && !decorationGetOpen && (
         <button className="scene-back-button" type="button" onClick={onBack} aria-label="ホームに戻る">
           <span aria-hidden="true">←</span>
         </button>
       )}
-      {!caughtBottle && !decorationGetOpen && (
+      {releaseNotice && (
+        <p className="release-notice" role="status">
+          ボトルを海に流しました
+        </p>
+      )}
+      {!caughtBottle && !decorationGetOpen && !bottleOpening && (
         <button
           className="scene-action-button primary-action-button primary-action-button--large"
+          data-bottle-action=""
           type="button"
           onClick={catchBottle}
         >
@@ -104,7 +141,20 @@ export default function PierScene({ onBack }) {
         <BottleMessageModal
           color={caughtBottle.color}
           ribbonColor={caughtBottle.ribbonColor}
-          onClose={() => setCaughtBottle(null)}
+          onClose={() => {
+            setCaughtBottle(null);
+            setReleaseNotice(true);
+          }}
+        />
+      )}
+      {bottleOpening && pendingBottle && (
+        <BottleOpening
+          color={pendingBottle.color}
+          ribbonColor={pendingBottle.ribbonColor}
+          onComplete={() => {
+            setBottleOpening(false);
+            setDecorationGetOpen(true);
+          }}
         />
       )}
       {decorationGetOpen && (

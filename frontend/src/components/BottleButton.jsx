@@ -12,6 +12,7 @@ export default function BottleButton({
 }) {
   return (
     <button
+      data-bottle-button=""
       className={`island-object ${className}`}
       type="button"
       aria-label={label}

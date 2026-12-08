@@ -1,0 +1,75 @@
+.bottle-opening {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bottle-read-backdrop);
+}
+
+.bottle-opening-art {
+  width: min(380px, 73vw, 48vh);
+  rotate: 26deg;
+  animation:
+    bottle-opening-wiggle 1500ms ease both,
+    bottle-opening-stage 1500ms ease both;
+}
+
+.bottle-opening-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 1250;
+  overflow: visible;
+}
+
+.bottle-opening-svg [data-bottle-part='cork'] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bottle-opening-cork 1500ms ease both;
+}
+
+.bottle-opening-svg [data-bottle-part='message'] {
+  animation: bottle-opening-paper 1500ms ease both;
+}
+
+@keyframes bottle-opening-stage {
+  0% { opacity: 0; }
+  15%, 83% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes bottle-opening-wiggle {
+  0% { transform: translateY(12px) scale(0.95); }
+  20% { transform: translateY(0) rotate(0deg) scale(1); }
+  28% { transform: rotate(-2deg); }
+  36% { transform: rotate(2deg); }
+  43% { transform: rotate(-1deg); }
+  50%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes bottle-opening-cork {
+  0%, 30% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  42% { transform: translate(8px, -22px) rotate(-4deg); opacity: 1; }
+  58% { transform: translate(65px, -170px) rotate(14deg); opacity: 1; }
+  76%, 100% { transform: translate(110px, -230px) rotate(28deg); opacity: 0; }
+}
+
+@keyframes bottle-opening-paper {
+  0%, 57% { transform: translate(0, 0); opacity: 1; }
+  82% { transform: translate(120px, -320px); opacity: 1; }
+  100% { transform: translate(190px, -490px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle-opening-art {
+    animation: bottle-opening-wiggle 1ms linear both;
+  }
+
+  .bottle-opening-svg [data-bottle-part] {
+    animation: none;
+  }
+}

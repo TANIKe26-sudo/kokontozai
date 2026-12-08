@@ -9,9 +9,8 @@
   gap: clamp(32px, 6vh, 72px);
   overflow: hidden;
   padding: 8vh 20px 0;
-  background: transparent;
+  background: var(--bottle-read-backdrop);
   cursor: pointer;
-  animation: decoration-get-fade-in 180ms ease-out both;
 }
 
 .decoration-get-heart-glow {
@@ -74,6 +73,7 @@
   font-weight: 650;
   line-height: 1.2;
   text-align: left;
+  animation: decoration-get-fade-in 180ms ease-out both;
 }
 
 .decoration-get-message span {
@@ -108,7 +108,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .decoration-get-screen,
+  .decoration-get-message,
   .decoration-get-heart,
   .decoration-get-heart-glow::before {
     animation: none;

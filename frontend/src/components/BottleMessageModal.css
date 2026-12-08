@@ -3,7 +3,16 @@
   z-index: 30;
   inset: 0;
   overflow: hidden;
-  background: rgb(24 36 44 / 42%);
+  background: var(--bottle-read-backdrop);
+}
+
+.caught-bottle-overlay.is-closing {
+  animation: caught-letter-dismiss 220ms ease-in both;
+  pointer-events: none;
+}
+
+@keyframes caught-letter-dismiss {
+  to { opacity: 0; }
 }
 
 .caught-bottle-back {
@@ -15,6 +24,12 @@
   inset: 0;
   transform: scale(0.82);
   transform-origin: center;
+  animation: caught-letter-reveal 220ms ease-out both;
+}
+
+@keyframes caught-letter-reveal {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(0.82); }
 }
 
 .reaction-rail {
@@ -308,7 +323,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter-reaction-sticker {
+  .letter-reaction-sticker,
+  .caught-bottle-content {
     animation: none;
   }
 }

@@ -120,61 +120,19 @@
   position: absolute;
   z-index: 11;
   display: grid;
-  width: clamp(180px, 18vw, 520px);
-  min-height: clamp(100px, 15vh, 308px);
+  width: clamp(116px, 11.5vw, 340px);
+  min-height: clamp(64px, 8.5vh, 190px);
   place-items: center;
-  padding: clamp(16px, 2.3vh, 46px) clamp(20px, 2vw, 56px);
+  padding: clamp(9px, 1.4vh, 28px) clamp(12px, 1.3vw, 36px);
   transform: translate(-50%, -100%);
-  border-radius: clamp(22px, 2.4vw, 60px);
+  border-radius: clamp(14px, 1.6vw, 38px);
   background: #ffffff;
   color: #111111;
-  font-size: clamp(18px, 2.3vw, 68px);
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: clamp(11px, 0.95vw, 16px);
+  font-weight: 600;
+  line-height: 1.35;
   white-space: nowrap;
   pointer-events: none;
-  --pier-bob-rise: clamp(-7px, -0.65vh, -4px);
-  --pier-bob-fall: clamp(2px, 0.25vh, 4px);
-  animation: pier-bubble-float var(--pier-bob-duration, 5.8s) ease-in-out var(--pier-bob-delay, 0s) infinite;
-}
-
-.pier-bottle-bubble-white {
-  --pier-bob-duration: 7.8s;
-  --pier-bob-delay: -1.7s;
-}
-
-.pier-bottle-bubble-blue {
-  --pier-bob-duration: 7.1s;
-  --pier-bob-delay: -3.2s;
-}
-
-.pier-bottle-bubble-pink {
-  --pier-bob-duration: 8.4s;
-  --pier-bob-delay: -0.8s;
-}
-
-.pier-bottle-bubble-yellow {
-  --pier-bob-duration: 7.5s;
-  --pier-bob-delay: -4.4s;
-}
-
-@keyframes pier-bubble-float {
-  0%,
-  100% {
-    transform: translateY(0) translate(-50%, var(--pier-bubble-anchor, -100%));
-  }
-
-  25% {
-    transform: translateY(var(--pier-bob-rise)) translate(-50%, var(--pier-bubble-anchor, -100%));
-  }
-
-  50% {
-    transform: translateY(0) translate(-50%, var(--pier-bubble-anchor, -100%));
-  }
-
-  75% {
-    transform: translateY(var(--pier-bob-fall)) translate(-50%, var(--pier-bubble-anchor, -100%));
-  }
 }
 
 .pier-bottle-bubble::after {
@@ -184,21 +142,21 @@
   width: 0;
   height: 0;
   transform: translateX(-50%);
-  border-top: clamp(24px, 3vh, 62px) solid #ffffff;
-  border-right: clamp(12px, 1vw, 28px) solid transparent;
-  border-left: clamp(12px, 1vw, 28px) solid transparent;
+  border-top: clamp(14px, 1.8vh, 36px) solid #ffffff;
+  border-right: clamp(7px, 0.6vw, 18px) solid transparent;
+  border-left: clamp(7px, 0.6vw, 18px) solid transparent;
   content: '';
 }
 
 .pier-bottle-bubble-below {
-  --pier-bubble-anchor: 0;
+  transform: translate(-50%, 0);
 }
 
 .pier-bottle-bubble-below::after {
   top: auto;
   bottom: 100%;
   border-top: 0;
-  border-bottom: clamp(24px, 3vh, 62px) solid #ffffff;
+  border-bottom: clamp(14px, 1.8vh, 36px) solid #ffffff;
 }
 
 @media (max-aspect-ratio: 4 / 3) {
@@ -215,8 +173,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pier-bottle,
-  .pier-bottle-bubble {
+  .pier-bottle {
     animation: none;
   }
 }
