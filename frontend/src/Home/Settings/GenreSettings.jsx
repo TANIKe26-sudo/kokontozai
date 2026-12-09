@@ -1,12 +1,6 @@
 import BottleSvg from '../../components/svg/bottles/BottleSvg.jsx';
+import { GENRES } from '../../data/genres.js';
 import './GenreSettings.css';
-
-const GENRES = [
-  { value: 'romance', label: '恋愛', bottleColor: 'pink' },
-  { value: 'relationships', label: '人間関係', bottleColor: 'yellow' },
-  { value: 'work-school', label: '仕事／学校', bottleColor: 'blue' },
-  { value: 'other', label: 'その他', bottleColor: 'white' },
-];
 
 export default function GenreSettings({ selectedGenres, onToggleGenre }) {
   return (
@@ -16,7 +10,7 @@ export default function GenreSettings({ selectedGenres, onToggleGenre }) {
       </div>
       <p className="settings-description">砂浜に流れ着くボトルメッセージのジャンルを選択できます。</p>
       <fieldset className="settings-genres">
-        <legend className="settings-visually-hidden">興味のあるジャンル</legend>
+        <legend className="visually-hidden">興味のあるジャンル</legend>
         {GENRES.map((genre) => (
           <label className="settings-genre-option" key={genre.value}>
             <span className="settings-genre-bottle">

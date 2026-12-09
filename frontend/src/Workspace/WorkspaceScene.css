@@ -36,10 +36,6 @@
   transform: translate(-50%, -50%);
 }
 
-.workspace-paper {
-  z-index: 1;
-}
-
 .workspace-feather {
   top: 46.7%;
   right: auto;
@@ -69,11 +65,8 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #3d3025;
-  font: inherit;
+  font-family: inherit;
   font-size: clamp(12.3px, 1.72vw, 36px);
-  font-weight: 500;
-  line-height: 1.7;
 }
 
 .workspace-message-input::placeholder {
@@ -172,6 +165,11 @@
   align-content: start;
   gap: 12px;
   padding: clamp(16px, 3.4vw, 34px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(168 127 82 / 38%) transparent;
+  scrollbar-width: thin;
   box-shadow: none;
   animation: none;
 }
@@ -212,17 +210,6 @@ button.workspace-ribbon-card.is-selected {
 button.workspace-ribbon-card:focus-visible {
   outline: 3px solid rgb(112 132 255 / 48%);
   outline-offset: 3px;
-}
-
-
-.workspace-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
 }
 
 @media (max-aspect-ratio: 4 / 3) {

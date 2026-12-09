@@ -18,13 +18,9 @@
   flex-direction: column;
   overflow: hidden;
   padding: clamp(20px, 3.4vw, 34px);
-  border: 1px solid rgb(168 127 82 / 24%);
-  border-radius: 26px;
-  background: linear-gradient(145deg, #fff8ec 0%, #fff0dc 100%);
   box-shadow:
     0 28px 80px rgb(10 33 48 / 30%),
     inset 0 1px 0 rgb(255 255 255 / 85%);
-  color: #34444b;
   animation: decoration-rise-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -56,13 +52,6 @@
   font-weight: 750;
   letter-spacing: 0.04em;
   line-height: 1.2;
-}
-
-.decoration-heading p {
-  margin: 7px 0 0;
-  color: #7c807a;
-  font-size: clamp(12px, 1.6vw, 14px);
-  line-height: 1.5;
 }
 
 .decoration-close {
@@ -102,51 +91,6 @@
   list-style: none;
   scrollbar-color: #dfc39d transparent;
   scrollbar-width: thin;
-}
-
-.decoration-card {
-  display: flex;
-  min-width: 0;
-  min-height: 124px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 8px 10px;
-  border: 1px solid rgb(170 133 91 / 15%);
-  border-radius: 17px;
-  background: rgb(255 255 255 / 70%);
-  box-shadow: 0 4px 12px rgb(105 80 48 / 5%);
-  text-align: center;
-  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
-
-.decoration-art {
-  display: grid;
-  width: min(100%, 88px);
-  aspect-ratio: 1.15;
-  place-items: center;
-  border-radius: 13px;
-}
-
-.decoration-art img,
-.decoration-art svg {
-  display: block;
-  width: 82%;
-  height: 82%;
-  object-fit: contain;
-}
-
-.decoration-art img {
-  filter: drop-shadow(0 3px 2px rgb(68 57 44 / 10%));
-}
-
-.decoration-name {
-  color: #3c4848;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
 }
 
 .decoration-close:focus-visible {
@@ -239,22 +183,11 @@
   .decoration-dialog {
     max-height: min(760px, calc(100dvh - 24px));
     padding: 18px 14px 14px;
-    border-radius: 22px;
   }
 
   .decoration-header {
     gap: 9px;
     padding-bottom: 14px;
-  }
-
-  .decoration-count {
-    min-width: 54px;
-    height: 42px;
-    padding: 7px 9px 0;
-  }
-
-  .decoration-count strong {
-    font-size: 18px;
   }
 
   .decoration-close {
@@ -266,20 +199,6 @@
     gap: 8px;
   }
 
-  .decoration-card {
-    min-height: 105px;
-    gap: 6px;
-    padding: 8px 5px;
-    border-radius: 14px;
-  }
-
-  .decoration-art {
-    width: min(100%, 72px);
-  }
-
-  .decoration-name {
-    font-size: 12px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -287,7 +206,6 @@
   .decoration-backdrop.is-closing,
   .decoration-dialog,
   .decoration-dialog.is-closing,
-  .decoration-card,
   .decoration-close {
     animation: none;
     transition: none;

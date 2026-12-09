@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ActionButton from '../../components/buttons/ActionButton.jsx';
 import './AccountSettings.css';
 
 const ACCOUNT_ACTIONS = [
@@ -65,28 +66,28 @@ export default function AccountSettings({ onClose }) {
       {completedAction ? (
         <div className="settings-account-result">
           <p role="status">{completedAction.result}</p>
-          <button
+          <ActionButton
             ref={resultButtonRef}
-            className="settings-account-button primary-action-button"
+            className="settings-account-button"
             type="button"
             onClick={onClose}
           >
             閉じる
-          </button>
+          </ActionButton>
         </div>
       ) : (
         <>
           <div className="settings-account-actions">
             {ACCOUNT_ACTIONS.map((action) => (
-              <button
+              <ActionButton
                 key={action.id}
                 ref={(element) => { actionButtonRefs.current[action.id] = element; }}
-                className={`settings-account-button primary-action-button${action.isDestructive ? ' is-danger' : ''}`}
+                className={`settings-account-button${action.isDestructive ? ' is-danger' : ''}`}
                 type="button"
                 onClick={() => setPendingAction(action)}
               >
                 {action.label}
-              </button>
+              </ActionButton>
             ))}
           </div>
           {pendingAction && (
@@ -99,21 +100,21 @@ export default function AccountSettings({ onClose }) {
               <h3 id="settings-account-confirmation-title">{pendingAction.question}</h3>
               <p id="settings-account-confirmation-description">{pendingAction.confirmation}</p>
               <div className="settings-account-confirmation-buttons">
-                <button
+                <ActionButton
                   ref={cancelButtonRef}
-                  className="settings-account-button primary-action-button is-secondary"
+                  className="settings-account-button is-secondary"
                   type="button"
                   onClick={cancelAction}
                 >
                   キャンセル
-                </button>
-                <button
-                  className={`settings-account-button primary-action-button${pendingAction.isDestructive ? ' is-danger' : ''}`}
+                </ActionButton>
+                <ActionButton
+                  className={`settings-account-button${pendingAction.isDestructive ? ' is-danger' : ''}`}
                   type="button"
                   onClick={confirmAction}
                 >
                   {pendingAction.confirmLabel}
-                </button>
+                </ActionButton>
               </div>
             </section>
           )}

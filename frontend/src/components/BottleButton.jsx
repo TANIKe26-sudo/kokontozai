@@ -1,4 +1,5 @@
 import BottleSvg from './svg/bottles/BottleSvg.jsx';
+import './BottleButton.css';
 
 export default function BottleButton({
   color = 'white',
@@ -13,7 +14,7 @@ export default function BottleButton({
   return (
     <button
       data-bottle-button=""
-      className={`island-object ${className}`}
+      className={`bottle-button ${className}`.trim()}
       type="button"
       aria-label={label}
       aria-pressed={ariaPressed}

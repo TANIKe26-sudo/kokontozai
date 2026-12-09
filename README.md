@@ -50,6 +50,26 @@ kokontozai/
 
 画面で使う画像素材は `frontend/public/images/` に置きます。React からは `<img src="/images/photo.png" alt="説明" />` のように参照します。
 
+### フロントのコード構成
+
+```text
+frontend/src/
+├── Home/               # ホーム画面と、この画面専用のポップアップ
+│   └── Settings/       # 設定項目ごとの画面
+├── Login/              # ログイン画面
+├── Pier/               # 桟橋画面
+├── Workspace/          # メッセージ作成・ボトルのデコ選択
+├── components/         # 複数の画面で使う表示部品
+│   ├── backgrounds/    # 海・空・作業台の背景
+│   ├── buttons/        # 決定・戻る・閉じるボタン
+│   ├── decorations/    # デコ一覧のパネルとカード
+│   └── svg/            # ボトル・リボン・リアクションなどのSVG
+├── hooks/              # 閉じるアニメーション・通知・キー操作など
+├── data/               # ジャンル・リボン・リアクションの定義と仮データ
+├── styles/             # 全体の基本スタイル・画面共通のボタン配置
+└── utils/              # 吹き出し位置などの計算
+```
+
 ## 開発に必要なもの
 
 - Git
@@ -73,6 +93,7 @@ php --version
 
 ```sh
 git clone https://github.com/TANIKe26-sudo/kokontozai.git
+cd kokontozai
 cd frontend
 npm ci
 ```
