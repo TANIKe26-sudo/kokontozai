@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import ReactionIcon from './svg/reactions/ReactionIcon.jsx';
 import BottleSvg from './svg/bottles/BottleSvg.jsx';
 import { MESSAGE_REACTIONS } from '../data/reactions.js';
+import useAnimatedClose from '../hooks/useAnimatedClose.js';
+import SceneActionButton from './buttons/SceneActionButton.jsx';
+import MessagePaper from './MessagePaper.jsx';
+import { SAMPLE_MESSAGE_TEXT } from '../data/bottles.js';
 import './BottleMessageModal.css';
-
-export const BOTTLE_MESSAGE_TEXT = "最初から、pngで画像を使うんじゃなく、画像をsvgにしとくべきだったテストねぇ。";
 
 const BOTTLE_NAMES = {
   white: '白い',
@@ -15,15 +17,8 @@ const BOTTLE_NAMES = {
 
 export default function BottleMessageModal({ color, ribbonColor = null, onClose }) {
   const [selectedReactionId, setSelectedReactionId] = useState(null);
-  const [isClosing, setIsClosing] = useState(false);
+  const { isClosing, closeWithAnimation } = useAnimatedClose(onClose);
   const selectedReaction = MESSAGE_REACTIONS.find(({ id }) => id === selectedReactionId);
-
-  useEffect(() => {
-    if (!isClosing) return undefined;
-    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
-    const timeoutId = window.setTimeout(onClose, duration);
-    return () => window.clearTimeout(timeoutId);
-  }, [isClosing, onClose]);
 
   return (
     <section
@@ -50,12 +45,7 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
           </div>
         </aside>
 
-        <article className="letter-paper" aria-label="ボトルの中の手紙">
-          <img
-            className="letter-paper-image"
-            src="/images/paper.png"
-            alt=""
-          />
+        <MessagePaper className="letter-paper" aria-label="ボトルの中の手紙">
           {selectedReaction && (
             <ReactionIcon
               key={selectedReaction.id}
@@ -65,11 +55,11 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
             />
           )}
           <div className="letter-copy">
-            <p className="letter-message">
-              {BOTTLE_MESSAGE_TEXT}
+            <p className="letter-message message-text">
+              {SAMPLE_MESSAGE_TEXT}
             </p>
           </div>
-        </article>
+        </MessagePaper>
 
         <BottleSvg
           className={`caught-empty-bottle caught-empty-bottle-${color}`}
@@ -80,14 +70,13 @@ export default function BottleMessageModal({ color, ribbonColor = null, onClose 
         />
       </div>
 
-      <button
-        className="release-bottle-button primary-action-button primary-action-button--large"
-        type="button"
+      <SceneActionButton
+        className="release-bottle-button"
         disabled={isClosing}
-        onClick={() => setIsClosing(true)}
+        onClick={closeWithAnimation}
       >
         海に流す
-      </button>
+      </SceneActionButton>
     </section>
   );
 }

@@ -1,0 +1,46 @@
+.bottle-preview-bubble {
+  --bubble-arrow-height: 15px;
+  --bubble-arrow-width: 10px;
+  position: absolute;
+  z-index: 11;
+  display: grid;
+  width: clamp(128px, 11.5vw, 230px);
+  min-height: clamp(68px, 8.5vh, 100px);
+  padding: clamp(9px, 1.2vh, 15px) clamp(11px, 1.05vw, 19px);
+  place-items: center;
+  transform: translate(-50%, -100%);
+  border-radius: clamp(14px, 1.2vw, 20px);
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgb(39 61 101 / 14%);
+  color: #111111;
+  font-size: clamp(11px, 0.95vw, 16px);
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bottle-preview-bubble::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-top: var(--bubble-arrow-height) solid #ffffff;
+  border-right: var(--bubble-arrow-width) solid transparent;
+  border-left: var(--bubble-arrow-width) solid transparent;
+  content: '';
+}
+
+.bottle-preview-bubble--below {
+  transform: translate(-50%, 0);
+}
+
+.bottle-preview-bubble--below::after {
+  top: auto;
+  bottom: 100%;
+  border-top: 0;
+  border-bottom: var(--bubble-arrow-height) solid #ffffff;
+}

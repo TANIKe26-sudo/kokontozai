@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import ActionButton from '../components/buttons/ActionButton.jsx';
+import CloseButton from '../components/buttons/CloseButton.jsx';
 import './TutorialModal.css';
 
 const PAGE_COUNT = 3;
@@ -23,11 +25,7 @@ export default function TutorialModal({ onClose }) {
         aria-labelledby="tutorial-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <button className="tutorial-close" type="button" aria-label="閉じる" onClick={onClose}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
+        <CloseButton className="tutorial-close" onClick={onClose} />
 
         <div className="tutorial-page" aria-live="polite">
           <h1 id="tutorial-title">チュートリアル</h1>
@@ -35,18 +33,18 @@ export default function TutorialModal({ onClose }) {
         </div>
 
         <footer className="tutorial-navigation">
-          <button
-            className="tutorial-nav-button tutorial-previous primary-action-button"
+          <ActionButton
+            className="tutorial-nav-button tutorial-previous"
             type="button"
             onClick={() => setPage((current) => Math.max(0, current - 1))}
             disabled={page === 0}
           >
             前へ
-          </button>
+          </ActionButton>
           <span className="tutorial-page-count">{page + 1} / {PAGE_COUNT}</span>
-          <button className="tutorial-nav-button tutorial-next primary-action-button" type="button" onClick={goNext}>
+          <ActionButton className="tutorial-nav-button tutorial-next" type="button" onClick={goNext}>
             {page === PAGE_COUNT - 1 ? '完了' : '次へ'}
-          </button>
+          </ActionButton>
         </footer>
       </section>
     </div>

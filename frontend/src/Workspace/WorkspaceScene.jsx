@@ -1,22 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import WorkspaceTable from '../components/backgrounds/WorkspaceTable.jsx';
 import BottleSvg from '../components/svg/bottles/BottleSvg.jsx';
 import RibbonSvg from '../components/svg/ribbons/RibbonSvg.jsx';
-import '../styles/sceneButtons.css';
-import '../Home/DecorationInventoryModal.css';
+import BackButton from '../components/buttons/BackButton.jsx';
+import SceneActionButton from '../components/buttons/SceneActionButton.jsx';
+import MessagePaper from '../components/MessagePaper.jsx';
+import DecorationPanel from '../components/decorations/DecorationPanel.jsx';
+import DecorationCard from '../components/decorations/DecorationCard.jsx';
+import useEscapeKey from '../hooks/useEscapeKey.js';
+import { GENRES } from '../data/genres.js';
+import { RIBBONS } from '../data/ribbons.js';
 import './WorkspaceScene.css';
-
-const GENRES = ['恋愛', '人間関係', '仕事／学校', 'その他'];
-const BOTTLE_COLOR_BY_GENRE = {
-  恋愛: 'pink',
-  人間関係: 'yellow',
-  '仕事／学校': 'blue',
-  その他: 'white',
-};
-const RIBBONS = [
-  { id: 'red', label: '赤いリボン' },
-  { id: 'blue', label: '青いリボン' },
-];
 
 export default function WorkspaceScene({ onBack, onRelease }) {
   const [message, setMessage] = useState('');
@@ -24,28 +18,17 @@ export default function WorkspaceScene({ onBack, onRelease }) {
   const [genre, setGenre] = useState('');
   const [selectedRibbon, setSelectedRibbon] = useState(null);
 
-  useEffect(() => {
-    function handleKeyDown(event) {
-      if (event.key !== 'Escape') return;
-      if (step === 'customize') {
-        setStep('write');
-        return;
-      }
-      onBack();
-    }
+  function goBack() {
+    if (step === 'customize') setStep('write');
+    else onBack();
+  }
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onBack, step]);
+  useEscapeKey(goBack);
 
   function handleMessageSubmit(event) {
     event.preventDefault();
     if (!message.trim()) return;
     setStep('customize');
-  }
-
-  function handleRelease() {
-    onRelease();
   }
 
   return (
@@ -57,19 +40,18 @@ export default function WorkspaceScene({ onBack, onRelease }) {
       <div className="workspace-artboard">
         {step === 'write' ? (
           <>
-            <div className="workspace-paper-layer">
-              <img className="workspace-art workspace-paper" src="/images/paper.png" alt="" />
+            <MessagePaper as="div" className="workspace-paper-layer">
               <form id="workspace-message-form" className="workspace-form" onSubmit={handleMessageSubmit}>
                 <textarea
                   id="bottle-message"
-                  className="workspace-message-input"
+                  className="workspace-message-input message-text"
                   aria-label="ボトルメッセージ"
                   placeholder="モヤモヤを入力"
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                 />
               </form>
-            </div>
+            </MessagePaper>
             <img className="workspace-art workspace-feather" src="/images/workSpaceFeather.png" alt="" />
           </>
         ) : (
@@ -81,7 +63,7 @@ export default function WorkspaceScene({ onBack, onRelease }) {
             >
               <BottleSvg
                 className="workspace-bottle-image"
-                color={BOTTLE_COLOR_BY_GENRE[genre] ?? 'white'}
+                color={GENRES.find(({ value }) => value === genre)?.bottleColor ?? 'white'}
                 ribbonColor={selectedRibbon?.id ?? null}
                 withMessage
               />
@@ -92,17 +74,17 @@ export default function WorkspaceScene({ onBack, onRelease }) {
                 ジャンル選択
               </h1>
               <fieldset className="workspace-genre-options">
-                <legend className="workspace-visually-hidden">メッセージのジャンル</legend>
+                <legend className="visually-hidden">メッセージのジャンル</legend>
                 {GENRES.map((option) => (
-                  <label className="workspace-genre-option" key={option}>
+                  <label className="workspace-genre-option" key={option.value}>
                     <input
                       type="radio"
                       name="message-genre"
-                      value={option}
-                      checked={genre === option}
-                      onChange={() => setGenre(option)}
+                      value={option.value}
+                      checked={genre === option.value}
+                      onChange={() => setGenre(option.value)}
                     />
-                    <span>{option}</span>
+                    <span>{option.label}</span>
                   </label>
                 ))}
               </fieldset>
@@ -112,56 +94,43 @@ export default function WorkspaceScene({ onBack, onRelease }) {
               <h2 id="workspace-ribbon-title" className="workspace-customize-heading">
                 ボトルをデコる
               </h2>
-              <div
-                className="workspace-ribbon-box decoration-dialog"
+              <DecorationPanel
+                className="workspace-ribbon-box"
                 role="group"
                 aria-label="ボトルのリボン"
               >
                 {RIBBONS.map((ribbon) => (
-                  <button
-                    className={`decoration-card workspace-ribbon-card${selectedRibbon?.id === ribbon.id ? ' is-selected' : ''}`}
+                  <DecorationCard
+                    className="workspace-ribbon-card"
                     key={ribbon.id}
-                    type="button"
-                    aria-label={ribbon.label}
-                    aria-pressed={selectedRibbon?.id === ribbon.id}
+                    label={ribbon.label}
+                    selected={selectedRibbon?.id === ribbon.id}
                     onClick={() =>
                       setSelectedRibbon((current) => (current?.id === ribbon.id ? null : ribbon))
                     }
                   >
-                    <span className="decoration-art">
-                      <RibbonSvg color={ribbon.id} />
-                    </span>
-                  </button>
+                    <RibbonSvg color={ribbon.id} />
+                  </DecorationCard>
                 ))}
-              </div>
+              </DecorationPanel>
             </section>
           </>
         )}
       </div>
 
       {step === 'write' ? (
-        <button className="scene-action-button primary-action-button primary-action-button--large" type="submit" form="workspace-message-form">
+        <SceneActionButton type="submit" form="workspace-message-form">
           決定
-        </button>
+        </SceneActionButton>
       ) : (
-        <button className="scene-action-button primary-action-button primary-action-button--large" type="button" onClick={handleRelease}>
+        <SceneActionButton onClick={onRelease}>
           海に流す
-        </button>
+        </SceneActionButton>
       )}
-      <button
-        className="scene-back-button"
-        type="button"
-        onClick={() => {
-          if (step === 'write') {
-            onBack();
-            return;
-          }
-          setStep('write');
-        }}
-        aria-label={step === 'write' ? 'ホームに戻る' : 'メッセージ入力に戻る'}
-      >
-        <span aria-hidden="true">←</span>
-      </button>
+      <BackButton
+        onClick={goBack}
+        label={step === 'write' ? 'ホームに戻る' : 'メッセージ入力に戻る'}
+      />
     </main>
   );
 }

@@ -2,10 +2,9 @@ import { useState } from 'react';
 import ImageButton from './ImageButton.jsx';
 import BottleButton from '../components/BottleButton.jsx';
 import useDismissBottleSelection from '../hooks/useDismissBottleSelection.js';
-import { getBottleBubbleTop } from '../utils/bottleBubblePosition.js';
-import { BOTTLE_MESSAGE_TEXT } from '../components/BottleMessageModal.jsx';
-import { SAMPLE_BOTTLES } from '../data/bottles.js';
-import '../styles/sceneButtons.css';
+import BottlePreviewBubble from '../components/BottlePreviewBubble.jsx';
+import SceneActionButton from '../components/buttons/SceneActionButton.jsx';
+import { SAMPLE_BOTTLES, SAMPLE_MESSAGE_PREVIEW } from '../data/bottles.js';
 import './IslandScene.css';
 
 const ISLAND_BOTTLE_WIDTH_PERCENT = 17.6;
@@ -25,16 +24,6 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
   );
   const selectedBottleIndex = BOTTLES.findIndex(({ color }) => color === selectedBottle?.color);
   const selectedBottleLayout = BOTTLES[selectedBottleIndex];
-  const selectedBottleBubbleTop = selectedBottleLayout
-    ? getBottleBubbleTop({
-      centerTop: selectedBottleLayout.top,
-      rotationDegrees: bottleRotations[selectedBottleIndex],
-      widthPercent: ISLAND_BOTTLE_WIDTH_PERCENT,
-      arrowHeight: '15px',
-      overlapPx: 8,
-    })
-    : undefined;
-  const messagePreview = `${BOTTLE_MESSAGE_TEXT.slice(0, 30).trim()}…`;
 
   return (
     <div className="island-scene">
@@ -79,30 +68,26 @@ export default function IslandScene({ onBridgeClick, onDecoBoxClick, onWorkspace
           />
         ))}
         {selectedBottleLayout && (
-          <div
-            className="island-bottle-bubble"
-            role="status"
-            style={{
-              left: `${selectedBottleLayout.left}%`,
-              top: selectedBottleBubbleTop,
-            }}
+          <BottlePreviewBubble
+            bottle={selectedBottleLayout}
+            rotation={bottleRotations[selectedBottleIndex]}
+            widthPercent={ISLAND_BOTTLE_WIDTH_PERCENT}
+            overlapPx={8}
           >
-            {messagePreview}
-          </div>
+            {SAMPLE_MESSAGE_PREVIEW}
+          </BottlePreviewBubble>
         )}
       </div>
       {selectedBottle && (
-        <button
+        <SceneActionButton
           data-bottle-action=""
-          className="scene-action-button primary-action-button primary-action-button--large"
-          type="button"
           onClick={() => {
             onBottleClick(selectedBottle);
             setSelectedBottle(null);
           }}
         >
           このボトルを拾う
-        </button>
+        </SceneActionButton>
       )}
     </div>
   );

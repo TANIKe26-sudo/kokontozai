@@ -1,6 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ReactionIcon from '../components/svg/reactions/ReactionIcon.jsx';
 import { INVENTORY_REACTIONS } from '../data/reactions.js';
+import RibbonSvg from '../components/svg/ribbons/RibbonSvg.jsx';
+import { RIBBONS } from '../data/ribbons.js';
+import CloseButton from '../components/buttons/CloseButton.jsx';
+import DecorationPanel from '../components/decorations/DecorationPanel.jsx';
+import DecorationCard from '../components/decorations/DecorationCard.jsx';
+import useAnimatedClose from '../hooks/useAnimatedClose.js';
+import useEscapeKey from '../hooks/useEscapeKey.js';
 import './DecorationInventoryModal.css';
 
 function getColumnCount() {
@@ -9,39 +16,24 @@ function getColumnCount() {
   return 5;
 }
 
-const CLOSE_ANIMATION_MS = 220;
-
 export default function DecorationInventoryModal({ onClose }) {
   const closeButtonRef = useRef(null);
-  const closeTimerRef = useRef(null);
-  const closingRef = useRef(false);
-  const [isClosing, setIsClosing] = useState(false);
+  const { isClosing, closeWithAnimation } = useAnimatedClose(onClose);
   const [columnCount, setColumnCount] = useState(getColumnCount);
   const [page, setPage] = useState(0);
+  const inventoryItems = [
+    ...INVENTORY_REACTIONS.map((reaction) => ({ ...reaction, type: 'reaction' })),
+    ...RIBBONS.map((ribbon) => ({ ...ribbon, name: ribbon.label, type: 'ribbon' })),
+  ];
   const pageSize = columnCount * 3;
-  const pageCount = Math.ceil(INVENTORY_REACTIONS.length / pageSize);
-  const visibleDecorations = INVENTORY_REACTIONS.slice(page * pageSize, (page + 1) * pageSize);
+  const pageCount = Math.ceil(inventoryItems.length / pageSize);
+  const visibleItems = inventoryItems.slice(page * pageSize, (page + 1) * pageSize);
 
-  const closeWithAnimation = useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(onClose, CLOSE_ANIMATION_MS);
-  }, [onClose]);
+  useEscapeKey(closeWithAnimation);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
-
-    function closeOnEscape(event) {
-      if (event.key === 'Escape') closeWithAnimation();
-    }
-
-    window.addEventListener('keydown', closeOnEscape);
-    return () => {
-      window.removeEventListener('keydown', closeOnEscape);
-      window.clearTimeout(closeTimerRef.current);
-    };
-  }, [closeWithAnimation]);
+  }, []);
 
   useEffect(() => {
     const layoutQueries = [
@@ -62,7 +54,8 @@ export default function DecorationInventoryModal({ onClose }) {
       className={`decoration-backdrop${isClosing ? ' is-closing' : ''}`}
       onClick={closeWithAnimation}
     >
-      <section
+      <DecorationPanel
+        as="section"
         className={`decoration-dialog${isClosing ? ' is-closing' : ''}`}
         role="dialog"
         aria-modal="true"
@@ -73,35 +66,30 @@ export default function DecorationInventoryModal({ onClose }) {
           <div className="decoration-heading">
             <h1 id="decoration-title">持っているデコ・リアクション</h1>
           </div>
-          <button
+          <CloseButton
             ref={closeButtonRef}
             className="decoration-close"
-            type="button"
-            aria-label="閉じる"
             onClick={closeWithAnimation}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
+          />
         </header>
 
         <ul
           className="decoration-grid"
-          aria-label={`所持しているリアクション、${page + 1}ページ目`}
+          aria-label={`所持しているデコとリアクション、${page + 1}ページ目`}
           style={{ '--decoration-columns': columnCount }}
         >
-          {visibleDecorations.map((decoration) => (
-            <li className="decoration-card" key={decoration.id}>
-              <span className="decoration-art">
-                <ReactionIcon reactionId={decoration.id} />
-              </span>
-              <span className="decoration-name">{decoration.name}</span>
-            </li>
+          {visibleItems.map((item) => (
+            <DecorationCard key={`${item.type}-${item.id}`} label={item.name}>
+              {item.type === 'ribbon' ? (
+                <RibbonSvg color={item.id} />
+              ) : (
+                <ReactionIcon reactionId={item.id} />
+              )}
+            </DecorationCard>
           ))}
         </ul>
         {pageCount > 1 && (
-          <nav className="decoration-pagination" aria-label="リアクション一覧のページ">
+          <nav className="decoration-pagination" aria-label="デコ・リアクション一覧のページ">
             <button
               className="decoration-page-button"
               type="button"
@@ -129,7 +117,7 @@ export default function DecorationInventoryModal({ onClose }) {
             </button>
           </nav>
         )}
-      </section>
+      </DecorationPanel>
     </div>
   );
 }

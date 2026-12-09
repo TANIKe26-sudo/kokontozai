@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GenreSettings from './GenreSettings.jsx';
 import ReturnTimeSettings from './ReturnTimeSettings.jsx';
 import AccountSettings from './AccountSettings.jsx';
+import CloseButton from '../../components/buttons/CloseButton.jsx';
+import useAnimatedClose from '../../hooks/useAnimatedClose.js';
 import './SettingsModal.css';
 
-const CLOSE_ANIMATION_MS = 220;
 const SETTINGS_SECTIONS = [
   { id: 'genres', label: '興味のあるジャンル' },
   { id: 'return-time', label: '流す時間' },
@@ -18,26 +19,13 @@ export default function SettingsModal({
   onClose,
 }) {
   const dialogRef = useRef(null);
-  const closeTimerRef = useRef(null);
-  const closingRef = useRef(false);
-  const [isClosing, setIsClosing] = useState(false);
+  const { isClosing, closeWithAnimation } = useAnimatedClose(onClose);
   const [activeSection, setActiveSection] = useState('genres');
-
-  const closeWithAnimation = useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    setIsClosing(true);
-    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 0
-      : CLOSE_ANIMATION_MS;
-    closeTimerRef.current = window.setTimeout(onClose, duration);
-  }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog.showModal();
     return () => {
-      window.clearTimeout(closeTimerRef.current);
       dialog.close();
     };
   }, []);
@@ -67,17 +55,12 @@ export default function SettingsModal({
     >
       <header className="settings-header">
         <h1 id="settings-title">設定</h1>
-        <button
+        <CloseButton
           className="settings-close"
-          type="button"
-          aria-label="設定を閉じる"
+          label="設定を閉じる"
           onClick={closeWithAnimation}
           autoFocus
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
+        />
       </header>
       <div className="settings-layout">
         <nav className="settings-sidebar" aria-label="設定項目">

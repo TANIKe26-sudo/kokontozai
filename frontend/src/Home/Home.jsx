@@ -1,73 +1,46 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import './Home.css';
-import SeaWavesSvg from '../components/svg/waves/SeaWavesSvg.jsx';
-import CloudsSvg from '../components/svg/clouds/CloudsSvg.jsx';
+import OceanBackground from '../components/backgrounds/OceanBackground.jsx';
 import SettingsButton from './Settings/SettingsButton.jsx';
 import IslandScene from './IslandScene.jsx';
 import PierScene from '../Pier/PierScene.jsx';
 import WorkspaceScene from '../Workspace/WorkspaceScene.jsx';
 import TutorialModal from './TutorialModal.jsx';
 import DecorationInventoryModal from './DecorationInventoryModal.jsx';
-import BottleMessageModal from '../components/BottleMessageModal.jsx';
-import BottleOpening from '../components/BottleOpening.jsx';
-import DecorationGetModal from '../components/DecorationGetModal.jsx';
+import BottleReadingFlow from '../components/BottleReadingFlow.jsx';
+import ReleaseNotice from '../components/ReleaseNotice.jsx';
+import useReleaseNotice from '../hooks/useReleaseNotice.js';
 
 export default function Home() {
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [decorationOpen, setDecorationOpen] = useState(false);
-  const [pierOpen, setPierOpen] = useState(false);
-  const [workspaceOpen, setWorkspaceOpen] = useState(false);
-  const [openBottle, setOpenBottle] = useState(null);
-  const [pendingBottle, setPendingBottle] = useState(null);
-  const [bottleOpening, setBottleOpening] = useState(false);
-  const [decorationGetOpen, setDecorationGetOpen] = useState(false);
-  const [releaseNotice, setReleaseNotice] = useState(false);
+  const [scene, setScene] = useState('home');
+  const [readingBottle, setReadingBottle] = useState(null);
+  const { noticeId, showReleaseNotice } = useReleaseNotice();
   const [bottleReturnHours, setBottleReturnHours] = useState(24);
 
-  useEffect(() => {
-    if (!releaseNotice) return undefined;
-    const timeoutId = window.setTimeout(() => setReleaseNotice(false), 2000);
-    return () => window.clearTimeout(timeoutId);
-  }, [releaseNotice]);
-
-  function handleIslandBottleClick(bottle) {
-    setPendingBottle(bottle);
-    setBottleOpening(true);
+  function releaseBottle() {
+    setScene('home');
+    setReadingBottle(null);
+    showReleaseNotice();
   }
 
-  function handleDecorationGetClose() {
-    setDecorationGetOpen(false);
-    if (pendingBottle) {
-      setOpenBottle(pendingBottle);
-      setPendingBottle(null);
-    }
+  if (scene === 'pier') {
+    return <PierScene onBack={() => setScene('home')} />;
   }
 
-  if (pierOpen) {
-    return <PierScene onBack={() => setPierOpen(false)} />;
-  }
-
-  if (workspaceOpen) {
-    return (
-      <WorkspaceScene
-        onBack={() => setWorkspaceOpen(false)}
-        onRelease={() => {
-          setWorkspaceOpen(false);
-          setReleaseNotice(true);
-        }}
-      />
-    );
+  if (scene === 'workspace') {
+    return <WorkspaceScene onBack={() => setScene('home')} onRelease={releaseBottle} />;
   }
 
   return (
     <main className="home-screen" aria-label="Island home screen">
-      <SeaWavesSvg className="home-sea-background" />
-      <CloudsSvg className="home-sky-clouds" />
+      <OceanBackground />
       <IslandScene
-        onBridgeClick={() => setPierOpen(true)}
+        onBridgeClick={() => setScene('pier')}
         onDecoBoxClick={() => setDecorationOpen(true)}
-        onWorkspaceClick={() => setWorkspaceOpen(true)}
-        onBottleClick={handleIslandBottleClick}
+        onWorkspaceClick={() => setScene('workspace')}
+        onBottleClick={setReadingBottle}
       />
       <button
         className="home-icon-button help-button"
@@ -81,39 +54,16 @@ export default function Home() {
         returnHours={bottleReturnHours}
         onReturnHoursChange={setBottleReturnHours}
       />
-      {releaseNotice && (
-        <p className="release-notice" role="status">
-          ボトルを海に流しました
-        </p>
-      )}
+      {noticeId !== null && <ReleaseNotice key={noticeId} />}
       {tutorialOpen && <TutorialModal onClose={() => setTutorialOpen(false)} />}
       {decorationOpen && (
         <DecorationInventoryModal onClose={() => setDecorationOpen(false)} />
       )}
-      {openBottle && (
-        <BottleMessageModal
-          color={openBottle.color}
-          ribbonColor={openBottle.ribbonColor}
-          onClose={() => {
-            setOpenBottle(null);
-            setReleaseNotice(true);
-          }}
-        />
-      )}
-      {bottleOpening && pendingBottle && (
-        <BottleOpening
-          color={pendingBottle.color}
-          ribbonColor={pendingBottle.ribbonColor}
-          onComplete={() => {
-            setBottleOpening(false);
-            setDecorationGetOpen(true);
-          }}
-        />
-      )}
-      {decorationGetOpen && (
-        <DecorationGetModal
-          decorationName="ハート"
-          onClose={handleDecorationGetClose}
+      {readingBottle && (
+        <BottleReadingFlow
+          bottle={readingBottle}
+          onClose={() => setReadingBottle(null)}
+          onRelease={releaseBottle}
         />
       )}
     </main>
