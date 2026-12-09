@@ -16,7 +16,7 @@
 | 起動・確認 | php artisan serve、/api/health、/up。起動手順書に初回セットアップを記載 |
 | 基盤テスト | health GET/POST、暗号化往復、credential付きCORS preflightの4件が成功 |
 
-APP_KEYはローカル.envに保持する。GitHubに共有しない。現在のセッションとキャッシュはファイル保存。共通SQL作成後、sessionsテーブルを同SQLで用意してからセッションをdatabaseへ切り替える。ローカルのMySQLサーバー自体は稼働確認済みだが、アプリ用DBへの接続・SQL適用はこれから。
+APP_KEYはローカル.envに保持し、GitHubに共有しない。セッションは共通SQLのsessionsテーブルを使うdatabase、キャッシュはfileとする。新規環境ではSQL適用までセッションをfileにし、適用後にdatabaseへ切り替える。共通工程の実施結果は共通基盤作成手順書に記録する。
 
 ## 2. これからの実装順
 
@@ -25,7 +25,7 @@ APP_KEYはローカル.envに保持する。GitHubに共有しない。現在の
 | 順 | 対象 | 作成・変更するもの | 完了条件 |
 | --- | --- | --- | --- |
 | 1. APIとDB契約の確定 | SQL・APIの共通部分 | specの確定値をschema定義へ落とす。各レスポンス形、HTTPエラー、カテゴリー、アイテムID、token serviceの呼出契約をレビュー可能な形に固定 | 各機能が同じ列・JSON・トークン仕様で実装でき、担当間の判断待ちがない |
-| 2. DB共通定義 | `database/schema.sql` | 7テーブル、型・キー・FK・index、items初期15件 | 空のローカルDBへインポートでき、件数と全FKを確認。phpMyAdminへ渡すものと同一ファイル |
+| 2. DB共通定義 | `database/schema.sql` | 7テーブル、型・キー・FK・index、items初期23件 | 空DBへの適用・既存テーブルの再作成、件数と全FKを確認。phpMyAdminへ渡すものと同一ファイル |
 | 3. モデルと共通部品 | `app/Models/`、`app/Services/OperationTokenService.php`、各Form Request、`app/Policies/`、`app/Http/Resources/` | SQLに対応するモデル、セッション権限、入力検証、認可、JSON整形 | 各部品を実DBのテストレコード・Laravelテストセッションで単独検証 |
 | 4. 独立した業務Service | `app/Services/` | 投稿、アイテム一覧、開封、リアクション、ホーム同期、桟橋取得、回収 | ServiceごとのテストでDB状態・応答用データ・失敗時の挙動が確定 |
 | 5. HTTP接続 | Controllers、`routes/web.php`、`routes/api.php`、middleware | A01〜A10、認証、CSRF、CORS、no-store、session blocking | 各APIのHTTP Featureテストが成功 |
@@ -50,14 +50,14 @@ APP_KEYはローカル.envに保持する。GitHubに共有しない。現在の
 
 ### 3.2 schema.sqlを作る
 
-`database/schema.sql` にusers、sessions、items、bottles、home_states、user_items、reactionsをFK依存順に記述し、末尾でアイテムを固定IDで投入する。空のテストDBでSQLを全適用し、以下を確認する。
+`database/schema.sql` に、対象7テーブルを子から順にDROP TABLE IF EXISTSで削除する処理を記述し、その後users、sessions、items、bottles、home_states、user_items、reactionsをFK依存順に作成する。末尾でアイテムを固定IDで投入する。空のテストDBでSQLを全適用し、以下を確認する。
 
 - SHOW TABLESでアプリ用7テーブル
 - SHOW CREATE TABLEで各PK・複合PK・FK・ON DELETE動作
-- itemsがdecoration 13件、ribbon 2件でIDとtypeが仕様どおり
+- itemsがdecoration 13件、ribbon 10件でID・名前・typeが仕様どおり。デフォルトは1・101・102
 - UUID列と参照列の型、長さ、charset、collationが一致
 
-SQL更新後は空のテストDBを再作成して同じファイルで確認する。稼働中デモDBには初期SQLを再投入せず、既存データ向けALTER差分を別途用意する。
+SQL更新後は、初期化を許可したテストDBへ同じファイルを再適用して確認する。既存テーブルの全データが消えるため、稼働中デモDBへ適用するときはバックアップとアクセス停止を行う。既存データを維持する更新には別途ALTER差分を用意する。詳細は[デプロイ時の追加作業項目](./デプロイ時の追加作業項目.md)を参照する。
 
 ### 3.3 モデルと単独テストを作る
 

@@ -161,9 +161,9 @@ A03〜A10の成功応答はラッパーのないJSONオブジェクト。日時�
 
 ## 5. DBの作成順と利用方法
 
-MySQL/InnoDB、業務日時は日本時間（Asia/Tokyo、UTC+09:00）。DATETIMEには日本時間を秒単位で保存し、LaravelとログのタイムゾーンもAsia/Tokyoとする。DB定義と初期アイテムは `database/schema.sql` を唯一の適用元とする。空のDBに対して、phpMyAdminの「インポート」から1回実行する。ローカルのテストDBにも同じSQLを取り込む。LaravelのマイグレーションとSeederはこの構成で使用しない。アプリが使うテーブルは7個で、migrationsテーブルも作らない。詳細型・NULL制約は設計書第2章を適用する。
+MySQL 8.0.46/InnoDB、業務日時は日本時間（Asia/Tokyo、UTC+09:00）。DATETIMEには日本時間を秒単位で保存し、LaravelとログのタイムゾーンもAsia/Tokyoとする。DB定義と初期アイテムは `database/schema.sql` を唯一の適用元とする。phpMyAdminで作成済みの対象DBを選んでインポートし、ローカルのテストDBにも同じSQLを取り込む。LaravelのマイグレーションとSeederはこの構成で使用しない。アプリが使うテーブルは7個で、migrationsテーブルも作らない。詳細型・NULL制約は設計書第2章を適用する。
 
-`schema.sql` には下表の順でCREATE TABLEを書き、最後に第7節の固定IDのitemsへINSERTする。データベース作成と接続ユーザーの設定はphpMyAdmin側で行い、SQLは選択済みの空のDBに適用する。
+`schema.sql` は対象7テーブルを子から順にDROP TABLE IF EXISTSで削除し、下表の順でCREATE TABLEを書き、最後に第7節の固定IDのitemsへINSERTする。CREATE DATABASE・USE・CREATE USER・GRANTは含めず、本番用の書換え・記述削除は不要。再実行は全データ初期化となり、既存データを維持する更新ではない。適用前にバックアップとアクセス停止を行う。詳細は[デプロイ時の追加作業項目](./デプロイ時の追加作業項目.md)を参照する。
 
 | 作成順・テーブル | 主キー・列・制約 | 使う場所 |
 | --- | --- | --- |
@@ -214,12 +214,27 @@ DB保存後のセッション保存失敗や応答消失に対する再試行・
 | 同時リクエスト制御 | Session Blockingは要求終了時に解除 | ルートの`block()`既定値を使用。最大保持10秒、待機10秒。MySQL行ロックはトランザクション終了時に解除 |
 | DB行ロック | 同期・開封・投稿・回収などのトランザクション内で対象ユーザー行またはボトル行を`lockForUpdate()`する | MySQLが行ロックを保持し、同じ行の同時更新を防ぐ。LaravelのSession Blockingとは別のロック |
 
-**アイテムID。** DBとAPIは整数、フロントのSVGは文字列キーを使用する。デモマスターは下記の対応に固定し、schema.sqlの末尾で固定IDのitemsを挿入する。空のDBに1回適用するSQLとして扱う。初期マスター・初期所持範囲は本書のデモ用決定。
+**アイテムID。** DBとAPIは整数、フロントのSVGは文字列キーを使用する。デモマスター23件は下記の対応に固定し、schema.sqlの末尾で固定IDのitemsを挿入する。再実行するとテーブルごと初期化される。デフォルトはデコ1件と赤・青のリボン2件で、残りの20件は抽選対象とする。
 
 | 種別 | DBのID → フロントの描画キー | 全員が最初から使えるID |
 | --- | --- | --- |
 | decoration | 1 heart、2 hug、3 heart-hands、4 handshake、5 pray、6 exploding-head、7 pleading-face、8 melting-face、9 cry、10 sob、11 pensive、12 eyes、13 scream | 1。nameはfrontend/src/data/reactions.jsの同じキーのname |
-| ribbon | 101 red、102 blue | 101。nameは順に「赤いリボン」「青いリボン」 |
+| ribbon | 101 red、102 blue、103 green、104 yellow、105 white、106 black、107 pink、108 purple、109 orange、110 lightblue | 101・102。nameは下表 |
+
+リボンの描画キーは `frontend/src/components/svg/ribbons/ribbonColors.js` と一致させる。同ファイルには表示名がないため、既存の赤・青の表示名を引き継ぎ、全10色のnameを次のように固定する。
+
+| ID | 描画キー | name | is_default |
+| --- | --- | --- | --- |
+| 101 | red | 赤いリボン | 1 |
+| 102 | blue | 青いリボン | 1 |
+| 103 | green | 緑のリボン | 0 |
+| 104 | yellow | 黄色いリボン | 0 |
+| 105 | white | 白いリボン | 0 |
+| 106 | black | 黒いリボン | 0 |
+| 107 | pink | ピンクのリボン | 0 |
+| 108 | purple | 紫のリボン | 0 |
+| 109 | orange | オレンジのリボン | 0 |
+| 110 | lightblue | 水色のリボン | 0 |
 
 プレビューの文字数、カテゴリー色、一覧内ランダム選択、演出はフロントの責務。バックエンドはA04・A05で本文全体を返す。
 

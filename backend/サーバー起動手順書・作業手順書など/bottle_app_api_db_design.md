@@ -215,9 +215,9 @@ DB・通常の文字列列の既定を `utf8mb4` / `utf8mb4_unicode_ci` とす�
 | `home_states` | 各 (`slot1`)、(`slot2`)、(`slot3`)、(`slot4`) | ボトル削除時の参照スロット検索・SET NULL |
 | `user_items` | PRIMARY KEY (`user_id`, `item_id`)、追加で (`item_id`) | 所持一覧・itemsへの外部キー |
 | `reactions` | PRIMARY KEY (`bottle_uuid`, `user_id`)、追加で (`user_id`)、(`decoration_id`) | 投稿ごとの反応・一意性、users/itemsへの外部キー |
-| `items` | 追加索引なし | 初期マスター15件のためtype検索を全件走査 |
+| `items` | 追加索引なし | 初期マスター23件のためtype検索を全件走査 |
 
-MySQLの既定文字セットに依存せず、この設定をCREATE DATABASE/TABLEまたは各列へ明示する。既存の列型案・長さ・主キー・外部キー動作は第2章の表どおりにDDLへ固定する。
+MySQLの既定文字セットに依存せず、この設定をCREATE TABLEまたは各列へ明示する。既存の列型案・長さ・主キー・外部キー動作は第2章の表どおりにDDLへ固定する。DBは作成済みのものを選択し、schema.sqlにDB名・DB作成・接続ユーザー作成は含めない。対象7テーブルをDROP TABLE IF EXISTSで削除して再作成するため、再実行すると全データが消える。適用手順は[デプロイ時の追加作業項目](./デプロイ時の追加作業項目.md)を参照する。
 
 ## 3. API一覧・引数・内部動作
 

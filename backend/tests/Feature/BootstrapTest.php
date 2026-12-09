@@ -5,6 +5,13 @@ namespace Tests\Feature;
 use Illuminate\Support\Facades\Crypt;
 use Tests\TestCase;
 
+/**
+ * 説明追記: 2026-12-09 / 共通基盤テスト整理。
+ * 対象: 最小の起動基盤と暗号化。HTTP共通契約はHttpFoundationTestに集約済み。
+ * 入力→呼出し→期待: GET /api/health → 200とstatus=ok。POST同URL → 405。
+ * 入力→呼出し→期待: 'bootstrap-check' → Crypt::encryptString/decryptString → 暗号文は元と異なり復号結果は一致。
+ * 実行: Dockerのbackendで php artisan test（ホストからは docker compose exec app を前置）。
+ */
 class BootstrapTest extends TestCase
 {
     public function test_health_endpoint_returns_ok(): void
@@ -25,17 +32,5 @@ class BootstrapTest extends TestCase
 
         $this->assertNotSame('bootstrap-check', $encrypted);
         $this->assertSame('bootstrap-check', Crypt::decryptString($encrypted));
-    }
-
-    public function test_frontend_can_send_credentialed_requests(): void
-    {
-        $this->withHeaders([
-            'Origin' => config('cors.allowed_origins')[0],
-            'Access-Control-Request-Method' => 'POST',
-            'Access-Control-Request-Headers' => 'content-type,x-csrf-token',
-        ])->options('/api/health')
-            ->assertSuccessful()
-            ->assertHeader('Access-Control-Allow-Origin', config('cors.allowed_origins')[0])
-            ->assertHeader('Access-Control-Allow-Credentials', 'true');
     }
 }
