@@ -79,7 +79,11 @@ export default function DecorationInventoryModal({ onClose }) {
           style={{ '--decoration-columns': columnCount }}
         >
           {visibleItems.map((item) => (
-            <DecorationCard key={`${item.type}-${item.id}`} label={item.name}>
+            <DecorationCard
+              className={item.type === 'ribbon' ? 'decoration-ribbon-card' : ''}
+              key={`${item.type}-${item.id}`}
+              label={item.name}
+            >
               {item.type === 'ribbon' ? (
                 <RibbonSvg color={item.id} />
               ) : (
