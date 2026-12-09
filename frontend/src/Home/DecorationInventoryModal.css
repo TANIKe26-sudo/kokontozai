@@ -93,6 +93,11 @@
   scrollbar-width: thin;
 }
 
+.decoration-ribbon-card .decoration-art svg {
+  width: 150%;
+  height: 150%;
+}
+
 .decoration-close:focus-visible {
   outline: 3px solid rgb(112 132 255 / 48%);
   outline-offset: 3px;
