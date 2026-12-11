@@ -1,0 +1,51 @@
+もやっ島/backend/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/GoogleLoginController.php
+│   │   │   └── Api/
+│   │   │       ├── HomeController.php          同期・自身のボトルの回収
+│   │   │       ├── PierController.php          桟橋に提示するボトルの取得
+│   │   │       ├── BottleController.php        投稿・開封・リアクション
+│   │   │       └── ItemController.php          使用可能なアイテムの一覧
+│   │   ├── Requests/
+│   │   │   ├── SyncHomeRequest.php
+│   │   │   ├── StoreBottleRequest.php
+│   │   │   ├── OpenBottleRequest.php
+│   │   │   ├── ReactToBottleRequest.php
+│   │   │   └── CollectBottleRequest.php
+│   │   └── Resources/
+│   │       ├── BottleResource.php              ホーム・桟橋で共通のボトル詳細
+│   │       └── ItemResource.php                所持一覧・抽選結果で共通のアイテム形式
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── HomeState.php
+│   │   ├── Bottle.php
+│   │   └── Item.php
+│   ├── Services/
+│   │   ├── HomeSyncService.php                 受信周期、4スロット、回収対象の取得
+│   │   ├── PierBottleService.php               流通中のボトルを最大4件抽出
+│   │   ├── BottleOpeningService.php            開封、スロット解放、アイテム抽選
+│   │   ├── BottleReactionService.php           デコレーションの有無を含む反応の登録
+│   │   ├── BottleCollectionService.php         回収の確定と投稿の削除
+│   │   └── OperationTokenService.php           セッション内の操作権限の発行・再利用・消費
+│   └── Policies/
+│       ├── BottlePolicy.php                    自分の投稿か、回収可能時刻を過ぎたか
+│       └── ItemPolicy.php                      指定したリボン・デコレーションを使えるか
+├── bootstrap/app.php                          ルート登録、セッションAPI、例外応答
+├── config/
+│   ├── cors.php                               許可オリジンとCookie付き通信
+│   ├── session.php                            DBセッションとCookie属性
+│   ├── services.php                           Google OAuthの接続設定
+│   └── bottles.php                            受信周期、抽選確率、本文長、操作権限の期限など
+├── database/
+│   └── schema.sql                             7テーブルの定義とアイテム初期データ
+├── routes/
+│   ├── web.php                                Googleログイン開始・コールバック
+│   └── api.php                                認証が必要な7本の業務API
+├── tests/
+│   ├── Feature/                               認証、各API、操作権限、DB更新
+│   └── Unit/                                  受信周期の境界、操作権限の期限判定
+├── public/index.php                           NginxからPHP-FPMへの入口
+├── composer.json                              laravel/framework は ^12.0
+└── .env.example                               デモ用ホストのプレースホルダ

@@ -1,0 +1,5 @@
+# Only the Dockerfile is needed: application files are mounted at runtime.
+# Never send .env, vendor, logs or repository metadata to the build context.
+**
+!Dockerfile
+!.dockerignore
