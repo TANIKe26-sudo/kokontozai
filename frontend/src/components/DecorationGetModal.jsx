@@ -15,7 +15,7 @@ export default function DecorationGetModal({ decorationName = 'ハート', onClo
       </span>
       <p className="decoration-get-message">
         <span>{decorationName}を手に入れた！</span>
-        <span>デコレーションボックスに収納しました</span>
+        <span>ボックスに収納しました</span>
       </p>
     </section>
   );
