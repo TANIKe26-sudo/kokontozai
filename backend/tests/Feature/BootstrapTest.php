@@ -26,6 +26,16 @@ class BootstrapTest extends TestCase
         $this->postJson('/api/health')->assertStatus(405);
     }
 
+    public function test_health_checks_do_not_start_a_session(): void
+    {
+        foreach (['/api/health', '/up'] as $path) {
+            $response = $this->get($path);
+
+            $response->assertOk()->assertHeaderMissing('Set-Cookie');
+            $this->assertFalse($response->baseRequest->hasSession(), $path);
+        }
+    }
+
     public function test_application_key_can_encrypt_and_decrypt(): void
     {
         $encrypted = Crypt::encryptString('bootstrap-check');

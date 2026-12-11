@@ -82,8 +82,8 @@ SQL更新後は、初期化を許可したテストDBへ同じファイルを再
 | Item一覧 | User、Item、user_items | defaultと本人所持品の和集合を種別別に返す |
 | Bottle開封 | User、HomeState、Item、token service | slot照合、抽選、候補なし、所持登録、token遷移 |
 | Reaction | User、Bottle、ItemPolicy、token service | decorated/null、重複、削除済み投稿を処理 |
-| Home sync | User、HomeState、Bottle、token service | 30分到着境界、空枠、候補不足、localStorage由来のカテゴリー、user_idによる本人投稿除外、本人のデコなし反応による除外、returnable |
-| Pier取得 | User、Bottle、token service | 最大4件、`return_time > 現在時刻`かつ本人投稿除外、本人のデコなし反応がある投稿を除外、トークン再利用 |
+| Home sync | User、HomeState、Bottle、token service | 30分到着境界、空枠、候補不足、localStorage由来のカテゴリー、user_idによる本人投稿除外、本人の反応による除外、returnable |
+| Pier取得 | User、Bottle、token service | 最大4件、`return_time > 現在時刻`かつ本人投稿除外、本人の反応がある投稿を除外、トークン再利用 |
 | Collection | User、BottlePolicy、token service | 所有者・期限、削除、FK連動 |
 
 開封や投稿などのService試験に必要なDB状態はテスト側で直接準備する。従って、別機能のServiceが完成するまで待つ必要はない。フロー結合のみ、全Serviceの完了後に行う。

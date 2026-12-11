@@ -21,7 +21,7 @@ BottlePolicyは認証済みUserとBottle・判定時刻から「本人の投稿�
 新規: app/Services/PierBottleService.php、tests/Feature/PierBottlesTest.php。
 変更: app/Http/Controllers/Api/PierController.phpのindex。
 
-処理: return_time > now、自分以外の投稿で、本人のデコなし反応がないものをランダムに最大4件・重複なしで取得する。カテゴリーでは絞らない。各件にissue('open', uuid, 'pier', null)で権限を付ける。
+処理: return_time > now、自分以外の投稿で、本人の反応がないものをランダムに最大4件・重複なしで取得する。カテゴリーでは絞らない。各件にissue('open', uuid, 'pier', null)で権限を付ける。
 出力: POST /api/pier/bottles、入力{} → 200 {bottles:[{bottle: BottleResource, open_token}]}。
 
 準備: DatabaseTestCase + CreatesTestData + InteractsWithApiSession。createUser、createBottle、recordReaction($viewer, $bottle, null/2)を使う。未所持デコでも抽出条件試験の状態を直接作成できるためBの反応APIは呼ばない。
@@ -30,8 +30,8 @@ BottlePolicyは認証済みUserとBottle・判定時刻から「本人の投稿�
 | --- | --- |
 | 候補0／1〜3／5件以上 | 0／候補数／4件、UUID重複なし |
 | 自分の投稿・期限と同時刻・過去 | 候補から除外 |
-| 本人デコなし反応 | 除外 |
-| 本人デコ付き・他人デコなし・反応なし | この理由では除外しない |
+| 本人の反応（デコあり・なし） | 除外 |
+| 他人の反応のみ・反応なし | この理由では除外しない |
 | 同一セッションで同じ候補を再提示 | 未消費・有効openを再利用、期限延長なし |
 | 以前のopen消費後に再提示 | 新しいopen発行 |
 | 未認証 | 403 |
@@ -73,7 +73,7 @@ BottlePolicyは認証済みUserとBottle・判定時刻から「本人の投稿�
 処理:
 1. 判定用nowを固定し、transactionでusers → home_statesをロックして最新のlast_sync_time・4枠を読む。
 2. UTC Unix秒でfloor(now/1800) - floor(last_sync_time/1800)を計算。経過境界数と空枠数の小さい方を新規受信上限とする。
-3. 未来のreturn_time、自分以外、現在枠と重複なし、カテゴリー条件一致、本人のデコなし反応なし、を満たす候補から抽出する。空き枠の番号順に格納する。
+3. 未来のreturn_time、自分以外、現在枠と重複なし、カテゴリー条件一致、本人の反応なし、を満たす候補から抽出する。空き枠の番号順に格納する。
 4. 候補不足・満杯・categories=[]でもlast_sync_timeを更新。既存枠をカテゴリー変更や反応状態だけで削除しない。
 5. 現在枠の投稿と、本人のreturn_time <= nowの未回収投稿を取得する。回収対象のreactionsはdecoration_idがNULLでない行を1行ずつ返す。同じデコの複数人の反応をまとめない。
 6. DB確定後、表示枠へissue('open', uuid, 'home', 1〜4)、回収対象へissue('collect', uuid, 'home', null)を行う。
@@ -89,7 +89,7 @@ slotsは長さ4・枠順で各要素がnullまたは{bottle, open_token}。retur
 | 複数境界経過 | 経過数と空き枠の小さい方まで |
 | 満杯・候補不足 | 既存枠維持、空枠順に候補数だけ、last_sync_time更新 |
 | categories省略・null・[]・部分指定 | 全種／全種／新規0／指定種のみ |
-| 自分・期限切れ・既存枠・本人デコなし | 新規抽出から除外 |
+| 自分・期限切れ・既存枠・本人の反応済み | 新規抽出から除外 |
 | デコ付き本人反応・他人反応 | この理由では除外しない |
 | 同じ枠の再提示 | 有効openを再利用し期限延長なし |
 | 期限到達の本人投稿 | 回収対象に含まれ、回収するまで繰り返し提示 |
