@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\PierBottleService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class PierController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request, PierBottleService $service): JsonResponse
     {
-        // Replaced by the feature implementation after the common foundation.
-        return response()->json(['message' => 'Not implemented.'], 501);
+        return response()->json(['bottles' => $service->list($request->user())]);
     }
 }
