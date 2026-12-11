@@ -3,13 +3,20 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ItemResource;
+use App\Services\ItemListService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ItemController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request, ItemListService $items): JsonResponse
     {
-        // Replaced by the feature implementation after the common foundation.
-        return response()->json(['message' => 'Not implemented.'], 501);
+        $owned = $items->forUser($request->user());
+
+        return response()->json([
+            'decorations' => ItemResource::collection($owned->where('type', 'decoration')->values())->resolve($request),
+            'ribbons' => ItemResource::collection($owned->where('type', 'ribbon')->values())->resolve($request),
+        ]);
     }
 }
