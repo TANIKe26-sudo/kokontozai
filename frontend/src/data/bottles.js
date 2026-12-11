@@ -1,5 +1,5 @@
 // API連携前の表示用データ。色と装飾を同じボトルの情報として渡します。
-export const SAMPLE_MESSAGE_TEXT = '最初から、pngで画像を使うんじゃなく、画像をsvgにしとくべきだったテストねぇ。';
+export const SAMPLE_MESSAGE_TEXT = 'せっかくの三連休だったのに、ちょっとバイトしてスマホ見てたら終わってた。やりたいことあったはずなのに...。もったいことしちゃった。';
 export const SAMPLE_MESSAGE_PREVIEW = `${SAMPLE_MESSAGE_TEXT.slice(0, 30).trim()}…`;
 
 export const SAMPLE_BOTTLES = {
